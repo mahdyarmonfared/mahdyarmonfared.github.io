@@ -14,6 +14,7 @@ import { GraffitiBg } from "./components/GraffitiBg.jsx";
 import { DimensionLoader } from "./components/DimensionLoader.jsx";
 import { FX_DEFS, GlitchOverlay } from "./components/GlitchOverlay.jsx";
 import { GlitchTitle } from "./components/GlitchTitle.jsx";
+import { BrandLogo } from "./components/BrandLogo.jsx";
 import { SpiderScrollTracker } from "./components/SpiderScrollTracker.jsx";
 import { RepoCard } from "./components/RepoCard.jsx";
 import { RepoModal } from "./components/RepoModal.jsx";
@@ -248,6 +249,7 @@ function WebsiteShell() {
               dir={lang === "fa" ? "rtl" : "ltr"}
               className="flex items-center gap-2.5 min-w-0 shrink-0"
             >
+              <BrandLogo className="size-8 sm:size-9" />
               <span
                 className="truncate"
                 style={{
@@ -713,6 +715,7 @@ function WebsiteShell() {
         <footer className="bg-[#050507] border-t-2 border-[#FF2E93] py-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
+              <BrandLogo className="size-7" />
               <span
                 dir={lang === "fa" ? "rtl" : "ltr"}
                 className="text-lg sm:text-xl text-[#F2EDE0]"
