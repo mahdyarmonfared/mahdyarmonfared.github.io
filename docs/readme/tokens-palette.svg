@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 205" width="100%" role="img" aria-label="Design Tokens and Typography">
+  <rect x="2" y="8" width="990" height="190" fill="#FFE600"/>
+  <rect x="8" y="2" width="990" height="190" fill="#111117" stroke="#F2EDE0" stroke-width="2.5"/>
+  <text x="22" y="32" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="800" fill="#00E5FF">COLOR PALETTE (SRC/STYLES/TOKENS.CSS)</text>
+  <text x="976" y="32" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#B8B2D0">SHADOWS: -4px 4px · -6px 6px · -7px 8px</text>
+  
+  <g transform="translate(18, 48)">
+    <rect x="-3" y="4" width="110" height="68" fill="#F2EDE0" opacity="0.22"/>
+    <rect x="0" y="0" width="110" height="68" fill="#0A0A0D" stroke="#F2EDE0" stroke-width="2"/>
+    <text x="10" y="25" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="900" fill="#F2EDE0">#0A0A0D</text>
+    <text x="10" y="54" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#F2EDE0">--ground</text>
+  </g>
+
+  <g transform="translate(139, 48)">
+    <rect x="-3" y="4" width="110" height="68" fill="#F2EDE0" opacity="0.22"/>
+    <rect x="0" y="0" width="110" height="68" fill="#050507" stroke="#F2EDE0" stroke-width="2"/>
+    <text x="10" y="25" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="900" fill="#B8B2D0">#050507</text>
+    <text x="10" y="54" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#B8B2D0">--rail</text>
+  </g>
+
+  <g transform="translate(260, 48)">
+    <rect x="-3" y="4" width="110" height="68" fill="#F2EDE0" opacity="0.22"/>
+    <rect x="0" y="0" width="110" height="68" fill="#15151C" stroke="#F2EDE0" stroke-width="2"/>
+    <text x="10" y="25" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="900" fill="#F2EDE0">#15151C</text>
+    <text x="10" y="54" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#F2EDE0">--brick</text>
+  </g>
+
+  <g transform="translate(381, 48)">
+    <rect x="-3" y="4" width="110" height="68" fill="#F2EDE0" opacity="0.22"/>
+    <rect x="0" y="0" width="110" height="68" fill="#F2EDE0" stroke="#F2EDE0" stroke-width="2"/>
+    <text x="10" y="25" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="900" fill="#0A0A0D">#F2EDE0</text>
+    <text x="10" y="54" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#0A0A0D">--chalk</text>
+  </g>
+
+  <g transform="translate(502, 48)">
+    <rect x="-3" y="4" width="110" height="68" fill="#F2EDE0" opacity="0.22"/>
+    <rect x="0" y="0" width="110" height="68" fill="#FFE600" stroke="#F2EDE0" stroke-width="2"/>
+    <text x="10" y="25" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="900" fill="#0A0A0D">#FFE600</text>
+    <text x="10" y="54" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#0A0A0D">--yellow</text>
+  </g>
+
+  <g transform="translate(623, 48)">
+    <rect x="-3" y="4" width="110" height="68" fill="#F2EDE0" opacity="0.22"/>
+    <rect x="0" y="0" width="110" height="68" fill="#00E5FF" stroke="#F2EDE0" stroke-width="2"/>
+    <text x="10" y="25" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="900" fill="#0A0A0D">#00E5FF</text>
+    <text x="10" y="54" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#0A0A0D">--cyan</text>
+  </g>
+
+  <g transform="translate(744, 48)">
+    <rect x="-3" y="4" width="110" height="68" fill="#F2EDE0" opacity="0.22"/>
+    <rect x="0" y="0" width="110" height="68" fill="#FF2E93" stroke="#F2EDE0" stroke-width="2"/>
+    <text x="10" y="25" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="900" fill="#0A0A0D">#FF2E93</text>
+    <text x="10" y="54" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#0A0A0D">--magenta</text>
+  </g>
+
+  <g transform="translate(865, 48)">
+    <rect x="-3" y="4" width="110" height="68" fill="#F2EDE0" opacity="0.22"/>
+    <rect x="0" y="0" width="110" height="68" fill="#B6FF3B" stroke="#F2EDE0" stroke-width="2"/>
+    <text x="10" y="25" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="900" fill="#0A0A0D">#B6FF3B</text>
+    <text x="10" y="54" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#0A0A0D">--lime</text>
+  </g>
+
+  <rect x="18" y="134" width="960" height="44" fill="#050507" stroke="#2A2A38" stroke-width="1.5"/>
+  <text x="32" y="153" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="800" fill="#FFE600">BUNDLED FONTSOURCE TYPOGRAPHY (OFFLINE-READY):</text>
+  <text x="32" y="170" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#F2EDE0">Bebas Neue · Lalezar · Vazirmatn · JetBrains Mono · Rubik Glitch · Rubik Spray Paint · Permanent Marker</text>
+</svg>

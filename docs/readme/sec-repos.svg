@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 66" width="100%" role="img" aria-label="SHOWCASED REPOSITORIES">
+  <rect x="0" y="4" width="1000" height="56" fill="#0A0A0D"/>
+  <g transform="translate(8, 11)">
+    <g transform="skewX(-10)">
+      <rect x="-4" y="4" width="62" height="35" fill="#FF2E93"/>
+      <rect x="0" y="0" width="62" height="35" fill="#B6FF3B"/>
+    </g>
+    <text x="31" y="23" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="14.5" font-weight="900" fill="#0A0A0D">03</text>
+  </g>
+  <text x="93" y="40" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="29" font-weight="900" letter-spacing="1.5" fill="#FF2E93" opacity="0.85">SHOWCASED REPOSITORIES</text>
+  <text x="90" y="37" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="29" font-weight="900" letter-spacing="1.5" fill="#00E5FF" opacity="0.85">SHOWCASED REPOSITORIES</text>
+  <text x="91.5" y="38.5" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="29" font-weight="900" letter-spacing="1.5" fill="#F2EDE0">SHOWCASED REPOSITORIES</text>
+  <text x="988" y="36" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#B8B2D0">7 OPEN-SOURCE PROJECTS IN CONTENT.JS</text>
+  <line x1="0" y1="60" x2="350" y2="60" stroke="#FFE600" stroke-width="3"/>
+  <line x1="350" y1="60" x2="680" y2="60" stroke="#FF2E93" stroke-width="3"/>
+  <line x1="680" y1="60" x2="1000" y2="60" stroke="#00E5FF" stroke-width="3"/>
+</svg>

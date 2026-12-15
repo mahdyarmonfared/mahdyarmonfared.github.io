@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" width="100%" role="img" aria-label="mahdyarmonfared.github.io — Portfolio Repository Banner">
+  <defs>
+    <pattern id="r-brick" width="120" height="60" patternUnits="userSpaceOnUse">
+      <path d="M0 0H120M0 30H120M0 60H120M60 0V30M0 30V60M120 30V60" stroke="#15151C" stroke-width="2.5" fill="none"/>
+    </pattern>
+    <pattern id="r-half" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.6" fill="#2A2A36"/>
+    </pattern>
+    <radialGradient id="r-vig" cx="50%" cy="45%" r="72%">
+      <stop offset="30%" stop-color="#0A0A0D" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#040406" stop-opacity="0.82"/>
+    </radialGradient>
+    <clipPath id="rs1"><rect x="0" y="0" width="1000" height="44"/></clipPath>
+    <clipPath id="rs2"><rect x="0" y="44" width="1000" height="48"/></clipPath>
+    <clipPath id="rs3"><rect x="0" y="92" width="1000" height="62"/></clipPath>
+    <style>
+      @keyframes r-jmp {
+        0%, 73%, 93%, 100% { transform: translate(0, 0); }
+        75% { transform: translate(-3px, 1px); }
+        78% { transform: translate(3px, -1px); }
+        82% { transform: translate(-2px, 0); }
+        87% { transform: translate(2px, 1px); }
+      }
+      @keyframes r-cyan {
+        0%, 73%, 93%, 100% { opacity: 0; transform: translate(0, 0); }
+        74% { opacity: .92; transform: translate(-6px, -2px); }
+        79% { opacity: .88; transform: translate(4px, 1px); }
+        84% { opacity: .94; transform: translate(-5px, 2px); }
+        90% { opacity: .90; transform: translate(3px, -1px); }
+      }
+      @keyframes r-mag {
+        0%, 73%, 93%, 100% { opacity: 0; transform: translate(0, 0); }
+        74% { opacity: .92; transform: translate(6px, 2px); }
+        79% { opacity: .88; transform: translate(-4px, -1px); }
+        84% { opacity: .94; transform: translate(5px, -2px); }
+        90% { opacity: .90; transform: translate(-3px, 1px); }
+      }
+      @keyframes r-slice {
+        0%, 73%, 93%, 100% { transform: translateX(0); }
+        76% { transform: translateX(-9px); }
+        81% { transform: translateX(8px); }
+        88% { transform: translateX(-5px); }
+      }
+      @keyframes r-spider {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(8px); }
+      }
+      .rt-wrap { animation: r-jmp 3.4s steps(1) infinite; }
+      .rt-c { animation: r-cyan 3.4s steps(1) infinite; }
+      .rt-m { animation: r-mag 3.4s steps(1) infinite; }
+      .rt-s { animation: r-slice 3.4s steps(1) infinite; }
+      .rt-sp { animation: r-spider 3.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="370" fill="#0A0A0D"/>
+  <rect width="1000" height="370" fill="url(#r-brick)"/>
+  <rect width="1000" height="370" fill="url(#r-half)" opacity="0.22"/>
+  <rect width="1000" height="370" fill="url(#r-vig)"/>
+
+  <!-- Graffiti Echoes -->
+  <g opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="625,68 637,98 670,100 644,120 653,152 625,134 597,152 606,120 580,100 613,98" stroke="#00E5FF" stroke-width="2.5"/>
+    <text x="645" y="218" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="62" fill="none" stroke="#FF2E93" stroke-width="1.5" transform="rotate(-7 645 218)">REPO // SRC</text>
+  </g>
+
+  <rect x="2" y="2" width="996" height="366" fill="none" stroke="#00E5FF" stroke-width="3"/>
+  <rect x="6" y="6" width="988" height="358" fill="none" stroke="#222230" stroke-width="1.5"/>
+
+  <!-- Cyber Spider on Silk Thread -->
+  <g transform="translate(874, 6)">
+    <line x1="0" y1="0" x2="0" y2="104" stroke="#F2EDE0" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="2" y1="0" x2="2" y2="104" stroke="#00E5FF" stroke-width="1" stroke-dasharray="4 7" opacity="0.75"/>
+    <g class="rt-sp" transform="translate(-44, 84)">
+      <g transform="scale(1.35)">
+        <g fill="none" stroke="#F2EDE0" stroke-width="2.4" stroke-linecap="square">
+          <path d="M26 26 L12 16 L6 6"/><path d="M25 30 L10 26 L4 18"/>
+          <path d="M25 35 L10 40 L5 50"/><path d="M26 39 L14 50 L10 60"/>
+          <path d="M38 26 L52 16 L58 6"/><path d="M39 30 L54 26 L60 18"/>
+          <path d="M39 35 L54 40 L59 50"/><path d="M38 39 L50 50 L54 60"/>
+        </g>
+        <polygon points="32,16 39,25 36,36 28,36 25,25" fill="#0A0A0D" stroke="#FF2E93" stroke-width="2.3"/>
+        <polygon points="32,35 38,44 32,54 26,44" fill="#FF2E93" stroke="#0A0A0D" stroke-width="1.8"/>
+        <circle cx="29.5" cy="24" r="1.8" fill="#FFE600"/>
+        <circle cx="34.5" cy="24" r="1.8" fill="#00E5FF"/>
+      </g>
+    </g>
+    <rect x="-58" y="186" width="116" height="22" fill="#050507" stroke="#FFE600" stroke-width="1.5"/>
+    <text x="0" y="201" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="800" fill="#FFE600">GSAP + SCROLL</text>
+  </g>
+
+  <!-- Kicker Pill -->
+  <g transform="translate(40, 32)">
+    <g transform="skewX(-10)">
+      <rect x="-4" y="4" width="528" height="30" fill="#FF2E93"/>
+      <rect x="0" y="0" width="528" height="30" fill="#FFE600"/>
+    </g>
+    <text x="16" y="20" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="900" fill="#0A0A0D">PORTFOLIO SOURCE // REACT 19 + VITE 6 + TAILWIND V4 + GSAP 3</text>
+  </g>
+
+  <!-- Stacked Name / Repo Title -->
+  <g transform="translate(40, 78)">
+    <g class="rt-wrap">
+      <g class="rt-c">
+        <text x="0" y="60" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="2.5" fill="#00E5FF">MAHDYAR MONFARED</text>
+        <text x="0" y="124" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="900" letter-spacing="2" fill="#00E5FF">PORTFOLIO WEBSITE</text>
+      </g>
+      <g class="rt-m">
+        <text x="0" y="60" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="2.5" fill="#FF2E93">MAHDYAR MONFARED</text>
+        <text x="0" y="124" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="900" letter-spacing="2" fill="#FF2E93">PORTFOLIO WEBSITE</text>
+      </g>
+      <g>
+        <text x="4" y="64" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="2.5" fill="#FF2E93" opacity="0.5">MAHDYAR MONFARED</text>
+        <text x="4" y="128" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="900" letter-spacing="2" fill="#00E5FF" opacity="0.5">PORTFOLIO WEBSITE</text>
+        <g clip-path="url(#rs1)">
+          <text x="0" y="60" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="2.5" fill="#F2EDE0">MAHDYAR MONFARED</text>
+          <text x="0" y="124" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="900" letter-spacing="2" fill="#FFE600">PORTFOLIO WEBSITE</text>
+        </g>
+        <g clip-path="url(#rs2)" class="rt-s">
+          <text x="0" y="60" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="2.5" fill="#F2EDE0">MAHDYAR MONFARED</text>
+          <text x="0" y="124" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="900" letter-spacing="2" fill="#FFE600">PORTFOLIO WEBSITE</text>
+        </g>
+        <g clip-path="url(#rs3)">
+          <text x="0" y="60" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="2.5" fill="#F2EDE0">MAHDYAR MONFARED</text>
+          <text x="0" y="124" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="900" letter-spacing="2" fill="#FFE600">PORTFOLIO WEBSITE</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Repo Description Box -->
+  <g transform="translate(40, 232)">
+    <rect x="-6" y="6" width="918" height="106" fill="#00E5FF"/>
+    <rect x="0" y="0" width="918" height="106" fill="#111117" stroke="#F2EDE0" stroke-width="2.5"/>
+    <rect x="0" y="0" width="918" height="106" fill="url(#r-half)" opacity="0.14"/>
+    <text x="20" y="32" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16" font-weight="700" fill="#F2EDE0">
+      Bilingual (FA RTL / EN LTR) night-alley Spider-Verse portfolio built for zero-bloat speed and tactile interactions.
+    </text>
+    <text x="20" y="59" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14" fill="#CFC9E0">
+      Includes DimensionLoader, GSAP ScrollTrigger Spider, Web Audio glitch synth, deterministic GlitchOverlay &amp; built-in CLI Drawer.
+    </text>
+    <rect x="20" y="73" width="878" height="22" fill="#050507" stroke="#2A2A38" stroke-width="1"/>
+    <text x="30" y="88" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#B6FF3B">$</text>
+    <text x="46" y="88" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#FFE600">git clone https://github.com/mahdyarmonfared/mahdyarmonfared.github.io.git &amp;&amp; npm install &amp;&amp; npm run dev</text>
+  </g>
+</svg>
