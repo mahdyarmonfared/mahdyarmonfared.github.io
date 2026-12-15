@@ -1,0 +1,30 @@
+:root {
+  --ground: #0A0A0D;
+  --rail: #050507;
+  --brick: #15151C;
+  --chalk: #F2EDE0;
+  --panel: rgba(12, 12, 16, 0.94);
+  --surface: #1A1A22;
+  --muted: #B8B2D0;
+  --muted-soft: #CFC9E0;
+
+  --yellow: #FFE600;
+  --cyan: #00E5FF;
+  --magenta: #FF2E93;
+  --lime: #B6FF3B;
+
+  --shadow-btn: -4px 4px 0;
+  --shadow-box: -6px 6px 0;
+  --shadow-card: -7px 8px 0;
+
+  --radius-sharp: 3px;
+  --radius-card: 4px;
+
+  --font-glitch: "Rubik Glitch", "Bebas Neue", sans-serif;
+  --font-display-en: "Bebas Neue", sans-serif;
+  --font-display-fa: "Lalezar", "Vazirmatn", sans-serif;
+  --font-spray: "Rubik Spray Paint", "Permanent Marker", sans-serif;
+  --font-marker: "Permanent Marker", cursive;
+  --font-body: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}

@@ -11,6 +11,13 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/lalezar": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "@fontsource/rubik-glitch": "^5.3.1",
+    "@fontsource/rubik-spray-paint": "^5.3.1",
+    "@fontsource/vazirmatn": "^5.3.1",
     "gsap": "^3.13.0",
     "lenis": "^1.2.3",
     "react": "^19.1.0",

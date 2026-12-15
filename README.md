@@ -1,18 +1,16 @@
 <div align="center">
 
-# ⚡ MAHDYAR MONFARED — PORTFOLIO
+# ⚡ MONFARED — OPEN-SOURCE DEVELOPER
 
-**Cinematic Noir Frontend Architecture & Bespoke Interactive Experiences**
+**Local-First CLI Tools, Runtime Security & Developer Utilities**
 
-[🌟 Live Demo](https://mahdyarmonfared.github.io/) · [💼 GitHub](https://github.com/mahdyarmonfared) · [👔 LinkedIn](https://www.linkedin.com/in/mahdyarmonfared) · [📫 Get in Touch](mailto:mahdyar.monfared09@gmail.com)
+[🌟 Live Portfolio](https://mahdyarmonfared.github.io/) · [💼 GitHub](https://github.com/mahdyarmonfared) · [👔 LinkedIn](https://www.linkedin.com/in/mahdyarmonfared) · [📫 Email](mailto:mahdyar.monfared09@gmail.com)
 
 ---
 
-[![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![GSAP](https://img.shields.io/badge/GSAP-3.x-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://greensock.com/)
-[![Deploy](https://img.shields.io/badge/Deploy-GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)](https://pages.github.com/)
+[![React](https://img.shields.io/badge/React-19-0A0A0D?style=for-the-badge&labelColor=00E5FF&color=050507)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-0A0A0D?style=for-the-badge&labelColor=FFE600&color=050507)](https://tailwindcss.com/)
+[![Vite](https://img.shields.io/badge/Vite-6-0A0A0D?style=for-the-badge&labelColor=FF2E93&color=050507)](https://vitejs.dev/)
 
 </div>
 
@@ -20,89 +18,39 @@
 
 ## 🧭 Overview
 
-An unconventional, noir-themed personal portfolio engineered by **Mahdyar Monfared** — a Frontend Engineer and Creative Web Developer. Built with first-principles reasoning, high-frame-rate interactions, and zero cookie-cutter templates. Features a dual-language interface (Persian & English), interactive device simulators, an ambient Web Audio synthesizer, a real server-side performance auditing engine, and an interactive terminal.
+Official open-source developer portfolio for **Mahdyar Monfared**. Designed with a high-contrast night-alley glitch app-shell (`#0A0A0D` / `#FFE600` / `#00E5FF` / `#FF2E93` / `#B6FF3B`), locally bundled OFL display and body typography (`Rubik Glitch`, `Bebas Neue`, `Rubik Spray Paint`, `Permanent Marker`, `Lalezar`, `Vazirmatn`, `JetBrains Mono`), frame-stepped CSS `steps()` glitch transitions, and Web Audio API synthesized sound effects.
 
-## 🚀 Key Engineering Features
+## 📦 Featured Open-Source Repositories
 
-- **⚡ First-Principles Engineering Philosophy**:
-  - Deconstructing complex web architectures, eliminating bloated boilerplate, and building lightweight, high-performance digital tools from the ground up.
-- **🎬 Cinematic Interactive Noir Aesthetic**:
-  - Dark room grain filter, custom physics-driven cursor, ambient lighting bulbs with physics sway, and GSAP-powered motion orchestration.
-  - Silk-smooth inertia scrolling powered by **Lenis**.
-- **📂 13 Curated Real-World Projects**:
-  - **4 Live Websites & Web Apps**: Rockstar Games Clone, Niro Motor Industrial Clone, Boom Gaming Store, and MarkFlow Vector A4 Resume Generator.
-  - **9 Open-Source Tools & Dev Utilities**: Commit-Craft CLI & Web, Port-Guard (EADDRINUSE Killer), Snap-Compress, Dotfiles-Sync CLI, Hol-Guard (AI Agent Antivirus), QuickShare-QR, CleanDrop CLI, Secret-Scrub, and HashDup CLI.
-- **📱 Exact-Geometry Live Device Simulator**:
-  - Embedded live preview supporting **Desktop (1920×1080 FHD)**, **Tablet (1024×768)**, and **Mobile (390×844)** viewports.
-  - Zero-overlap browser chrome, automatic sub-pixel scale calculation, and a one-click **Native 1080p Fullscreen HD mode**.
-- **⚖️ Physical Before/After Comparison Engine**:
-  - Full 0% to 100% interactive slider comparing the stock commercial **Rockstar Games** portal against Mahdyar's custom **Vice City Neon Dark Mode**.
-  - Bidirectional RTL/LTR physical coordinate math with zero sticking.
-- **📻 Atmospheric Noir Radio & Web Audio Synthesizer**:
-  - Generative synthesizer simulating vinyl static, tube amp hum, neon hum, and noir frequencies.
-  - Per-track and master volume mixer with frequency controls.
-- **⚡ Real-Time Server Performance Auditor**:
-  - Measures true millisecond Time-to-First-Byte (TTFB) latency using high-resolution performance APIs.
-  - Analyzes server HTTP response headers (`content-encoding`, `cache-control`, `HSTS`, `server`) and calculates user drop-off risks.
-- **🌐 Comprehensive Bilingual System (EN / فا)**:
-  - Deep typography support for Persian (Vazirmatn) and English (Bricolage Grotesque & JetBrains Mono) with automatic direction (`dir="rtl"` / `dir="ltr"`).
+- **PingPow** — Local-first Windows DNS benchmark & safe switcher (`Rust`, `Tauri 2`, `React`)
+- **JsonMorph** — Zero-dependency structural JSON diff, formatter, minifier & TypeScript generator (`Node.js`)
+- **Hol-Guard** — Open-source runtime antivirus & guard for autonomous AI agents (`Node.js`, `MCP Security`)
+- **QuickShare-QR** — Instant terminal-to-phone local Wi-Fi file sharing via QR code (`Node.js`)
+- **CleanDrop CLI** — Desktop & downloads auto-organizer with dry-run & undo history (`Node.js`)
+- **Secret-Scrub** — Pre-commit Shannon entropy secret scanner (`DevSecOps`, `<35ms`)
+- **HashDup CLI** — Memory-efficient duplicate & zero-byte file finder with chunked SHA-256 (`Node.js`)
 
----
+## 🚀 Key UI/UX Capabilities
 
-## 🛠️ Tech Stack
-
-- **Framework**: React 19 + Vite 6
-- **Styling**: Tailwind CSS v4 + Vanilla CSS Design Tokens
-- **Animation & FX**: GSAP (GreenSock) + ScrollTrigger
-- **Smooth Scroll**: Lenis
-- **Audio Engine**: Web Audio API (Generative Oscillators & White Noise Synthesis)
-- **Deployment**: GitHub Actions CI/CD to GitHub Pages
-
-
----
+- **Frameless App-Shell & Configurable Icon Rail**: Switch navigation rail position between Left, Right, and Bottom (`HOME`, `REPOS`, `ABOUT`, `CONFIG`), with adaptive mobile bottom navigation.
+- **Static Night-Alley Graffiti Backdrop**: Pre-baked SVG brick & street graffiti wall with zero per-frame SVG filter overhead.
+- **Per-Action Glitch FX & Dimension-Jump Startup Loader**: Respects `prefers-reduced-motion` and user motion toggles in Settings.
+- **Web Audio API Synthesizer**: Procedural click, scan, error, wipe, and jump effects with instant Mute control.
+- **Built-in Logs & CLI Drawer**: Press `Ctrl+L` or `~` (or click the Logs icon) to inspect live UI events and run quick repository commands (`help`, `repos`, `open <repo>`, `glitch`).
+- **Bilingual RTL / LTR**: Seamless switching between Persian (`fa`, RTL) and English (`en`, LTR).
 
 ## 💻 Local Development
 
 ```bash
-# Clone repository
 git clone https://github.com/mahdyarmonfared/mahdyarmonfared.github.io.git
-
-# Navigate into workspace
 cd mahdyarmonfared.github.io
-
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
 ```
 
-Visit `http://localhost:5173` to explore the live development build.
+## 📦 Build & Deploy
 
----
-
-## 📦 Production Build & Deployment
-
-### Build
 ```bash
 npm run build
+npm run deploy
 ```
-
-### Automatic CI/CD Deployment
-A GitHub Actions workflow is pre-configured in `.github/workflows/deploy.yml`. Every push to the `main` branch automatically builds and publishes the latest version to GitHub Pages.
-
----
-
-## 👨‍💻 Author
-
-**Mahdyar Monfared (مهدیار منفرد)**
-- GitHub: [@mahdyarmonfared](https://github.com/mahdyarmonfared)
-- LinkedIn: [mahdyarmonfared](https://www.linkedin.com/in/mahdyarmonfared)
-- Email: [mahdyar.monfared09@gmail.com](mailto:mahdyar.monfared09@gmail.com)
-- Location: Iran, Mashhad
-
----
-
-<div align="center">
-  <sub>Engineered by Mahdyar Monfared · 2026</sub>
-</div>
