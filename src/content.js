@@ -5,7 +5,7 @@ export const BRAND = {
   last: "MONFARED",
   mark: "MAHDYAR MONFARED",
   full: { en: "Mahdyar Monfared", fa: "مهدیار منفرد" },
-  role: { en: "OPEN-SOURCE DEVELOPER", fa: "توسعه‌دهنده متن‌باز" },
+  role: { en: "OPEN-SOURCE & PRODUCT BUILDER", fa: "توسعه‌دهنده متن‌باز و سازنده محصول" },
   email: "mahdyar.monfared09@gmail.com",
   githubHandle: "mahdyarmonfared"
 };
@@ -25,12 +25,12 @@ export const NAV_ITEMS = [
 
 export const HOME_COPY = {
   kicker: {
-    fa: "مهدیار منفرد · توسعه‌دهنده انحصاری متن‌باز",
-    en: "OPEN-SOURCE DEVELOPER // CLI, SECURITY & LOCAL TOOLS"
+    fa: "مهدیار منفرد · متن‌باز، اپ‌های ویندوز، وب و پروداکت",
+    en: "OPEN-SOURCE & PRODUCT BUILDER // WINDOWS, WEB & CLI"
   },
   bannerSub: {
-    fa: "ساخت ابزارهای خط فرمان، سیستم‌های امنیت زمان اجرا و نرم‌افزارهای آزاد، سبک و بدون تله‌متری.",
-    en: "Building fast, zero-bloat CLI utilities, runtime security guards, and local-first open-source software."
+    fa: "ساخت پروژه‌های متن‌باز (اپلیکیشن‌های ویندوز، اپ و وب‌سایت، ابزارهای CLI و امنیت زمان اجرا) با ایده‌های تازه و رابط کاربری (UI) متفاوت — در کنار کار روی پروداکت‌ها و وب‌سایت‌های واقعی برای راحت‌تر کردن کارها.",
+    en: "Shipping open-source Windows apps, websites, CLI utilities & runtime security guards with fresh UIs and bold ideas — alongside real-world products and websites built to make work easier."
   },
   ctaRepos: { fa: "مشاهده پروژه‌ها", en: "Browse Open Source" },
   ctaGithub: { fa: "پروفایل گیت‌هاب", en: "GitHub Profile" },
@@ -241,25 +241,25 @@ export const REPOS = [
 export const ABOUT_COPY = {
   title: { fa: "درباره من", en: "ABOUT" },
   lead: {
-    fa: "مهدیار منفرد — توسعه‌دهنده مستقل نرم‌افزارهای متن‌باز.",
-    en: "Mahdyar Monfared — Independent Open-Source Developer."
+    fa: "مهدیار منفرد — توسعه‌دهنده متن‌باز و سازنده پروداکت و وب‌سایت.",
+    en: "Mahdyar Monfared — Open-Source Developer & Product/Web Builder."
   },
   bio: {
-    fa: "تمرکز من روی ساخت ابزارهای متن‌باز، سریع و قابل اعتماد است: برنامه‌های خط فرمان (CLI)، ابزارهای امنیت زمان اجرا، و نرم‌افزارهای دسکتاپ محلی که بدون وابستگی‌های سنگین و بدون تله‌متری کار خودشان را درست انجام می‌دهند.",
-    en: "I build fast, local-first open-source software: CLI tools, runtime security guards, and focused desktop utilities designed without bloat, telemetry, or unnecessary dependencies."
+    fa: "در دنیای متن‌باز روی ساخت اپلیکیشن‌های ویندوز، اپ‌ها و وب‌سایت‌های جدید، ابزارهای خط فرمان (CLI) و سیستم‌های امنیت زمان اجرا تمرکز دارم تا با ایده‌های تازه و رابط کاربری (UI) متفاوت ابزارهایی بسازم که کار را راحت‌تر کنند. علاوه بر پروژه‌های اوپن‌سورس، روی پروداکت‌ها و وب‌سایت‌های واقعی (Production) هم کار می‌کنم.",
+    en: "In open source, I ship Windows desktop apps, web apps, websites, CLI tools, and runtime security guards — focused on fresh UIs, bold ideas, and zero-telemetry tools that make work easier. Beyond open source, I also build real-world production products and websites."
   },
   facts: [
     {
       k: { fa: "نقش", en: "ROLE" },
-      v: { fa: "توسعه‌دهنده متن‌باز", en: "Open-Source Developer" }
+      v: { fa: "توسعه‌دهنده متن‌باز و وب/محصول", en: "Open-Source & Product/Web Builder" }
     },
     {
-      k: { fa: "حوزه تمرکز", en: "FOCUS" },
-      v: { fa: "ابزارهای CLI، امنیت و سیستم‌های محلی", en: "CLI Tools, Security & Local Systems" }
+      k: { fa: "حوزه متن‌باز", en: "OPEN SOURCE" },
+      v: { fa: "اپ ویندوز، اپ، وب‌سایت، CLI و امنیت", en: "Windows & Web Apps, Websites, CLI & Security" }
     },
     {
-      k: { fa: "مجوزها", en: "LICENSES" },
-      v: { fa: "MIT / Apache-2.0", en: "MIT / Apache-2.0" }
+      k: { fa: "محصول و مجوز", en: "PRODUCTION & OSS" },
+      v: { fa: "پروداکت و وب‌سایت واقعی · MIT / Apache-2.0", en: "Real-World Products & Web · MIT / Apache-2.0" }
     },
     {
       k: { fa: "گیت‌هاب", en: "GITHUB" },

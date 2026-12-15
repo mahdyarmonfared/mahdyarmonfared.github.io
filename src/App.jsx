@@ -642,7 +642,13 @@ function WebsiteShell() {
                       <span className="font-mono text-[11px] font-bold text-[#00E5FF]">
                         {t(lang, f.k)}
                       </span>
-                      <span className="text-sm font-bold text-[#F2EDE0]">{t(lang, f.v)}</span>
+                      <span className="text-sm font-bold text-[#F2EDE0]">
+                        {t(lang, f.v).startsWith("@") ? (
+                          <bdi dir="ltr">{t(lang, f.v)}</bdi>
+                        ) : (
+                          t(lang, f.v)
+                        )}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -719,8 +725,8 @@ function WebsiteShell() {
               </span>
               <span className="font-mono text-xs text-[#B8B2D0]">
                 {lang === "fa"
-                  ? "توسعه‌دهنده متن‌باز · MIT / Apache-2.0"
-                  : "OPEN-SOURCE DEVELOPER · MIT / APACHE-2.0"}
+                  ? "توسعه‌دهنده متن‌باز، وب و پروداکت · MIT / Apache-2.0"
+                  : "OPEN-SOURCE & PRODUCT BUILDER · MIT / APACHE-2.0"}
               </span>
             </div>
 
