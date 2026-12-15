@@ -1,21 +1,10 @@
 import { useEffect, useRef } from "react";
-
-function GlitchWord({ text, className = "" }) {
-  return (
-    <div className={`ld-lg ${className}`} aria-hidden="true">
-      <span className="ld-l0">{text}</span>
-      <span className="ld-lc">{text}</span>
-      <span className="ld-lm">{text}</span>
-      <span className="ld-s1">{text}</span>
-      <span className="ld-s2">{text}</span>
-      <span className="ld-s3">{text}</span>
-    </div>
-  );
-}
+import { GlitchTitle } from "./GlitchTitle.jsx";
 
 export function DimensionLoader({ lang, onFinish }) {
   const finishRef = useRef(onFinish);
   finishRef.current = onFinish;
+  const isFa = lang === "fa";
 
   useEffect(() => {
     const finish = () => finishRef.current?.();
@@ -25,7 +14,7 @@ export function DimensionLoader({ lang, onFinish }) {
       }
     };
     window.addEventListener("keydown", onKey);
-    const timer = setTimeout(finish, 1450);
+    const timer = setTimeout(finish, 1500);
     return () => {
       window.removeEventListener("keydown", onKey);
       clearTimeout(timer);
@@ -37,7 +26,7 @@ export function DimensionLoader({ lang, onFinish }) {
       onClick={() => finishRef.current?.()}
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#0A0A0D] text-[#F2EDE0] cursor-pointer select-none"
       role="status"
-      aria-label={lang === "fa" ? "در حال ورود به وب‌سایت مهدیار منفرد" : "Entering Mahdyar Monfared portfolio"}
+      aria-label={isFa ? "در حال ورود به وب‌سایت مهدیار منفرد" : "Entering Mahdyar Monfared portfolio"}
     >
       {/* Pre-baked rings + halftone wall backdrop */}
       <svg
@@ -162,22 +151,19 @@ export function DimensionLoader({ lang, onFinish }) {
         </g>
       </svg>
 
-      {/* Stacked Miles Morales-style Glitch Name Lockup */}
-      <div className="relative z-10 flex flex-col items-center px-4" dir="ltr">
-        <div className="flex flex-col items-center -space-y-2 sm:-space-y-3">
-          <GlitchWord text="MAHDYAR" className="ld-lg-stack" />
-          <GlitchWord text="MONFARED" className="ld-lg-stack ld-lg-yellow" />
-        </div>
+      {/* Stacked Animated Glitch Name Lockup (EN & FA) */}
+      <div className="relative z-10 flex flex-col items-center px-4">
+        <GlitchTitle isFa={isFa} size="loader" className="items-center" />
 
         <p
-          dir={lang === "fa" ? "rtl" : "ltr"}
+          dir={isFa ? "rtl" : "ltr"}
           className="mt-5 text-center text-lg sm:text-2xl text-[#F2EDE0]"
           style={{
-            fontFamily: lang === "fa" ? "var(--font-display-fa)" : "var(--font-display-en)",
+            fontFamily: isFa ? "var(--font-display-fa)" : "var(--font-display-en)",
             textShadow: "2px 0 #FF2E93, -2px 0 #00E5FF"
           }}
         >
-          {lang === "fa" ? "در حال ورود به دنیای متن‌باز…" : "JUMPING TO OPEN SOURCE…"}
+          {isFa ? "در حال ورود به دنیای متن‌باز…" : "JUMPING TO OPEN SOURCE…"}
         </p>
 
         <div className="mt-4 w-56 sm:w-72 h-3.5 bg-[#15151B] border-2 border-[#F2EDE0]">
@@ -202,7 +188,7 @@ export function DimensionLoader({ lang, onFinish }) {
         <span className="ld-zb absolute left-0 top-0 whitespace-nowrap">ZONE B // READY</span>
       </div>
       <div className="absolute right-4 bottom-3 text-xs font-mono text-[#CFC9E0]">
-        {lang === "fa" ? "کلیک یا Esc برای رد کردن" : "Click / Esc to skip"}
+        {isFa ? "کلیک یا Esc برای رد کردن" : "Click / Esc to skip"}
       </div>
 
       {/* Scanlines & sweep */}

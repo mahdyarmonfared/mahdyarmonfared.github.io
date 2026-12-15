@@ -13,6 +13,7 @@ import {
 import { GraffitiBg } from "./components/GraffitiBg.jsx";
 import { DimensionLoader } from "./components/DimensionLoader.jsx";
 import { FX_DEFS, GlitchOverlay } from "./components/GlitchOverlay.jsx";
+import { GlitchTitle } from "./components/GlitchTitle.jsx";
 import { RepoCard } from "./components/RepoCard.jsx";
 import { RepoModal } from "./components/RepoModal.jsx";
 import { LogTerminalDrawer } from "./components/LogTerminalDrawer.jsx";
@@ -116,10 +117,10 @@ function WebsiteShell() {
       if (!def) return;
       clearTimeout(fxTimerRef.current);
       setFxState({ name, word: customWord });
-      sfx.glitch(name);
+      sfx.playFx(name);
       fxTimerRef.current = setTimeout(() => {
         setFxState({ name: "", word: "" });
-      }, reducedMotion ? 900 : def.ms);
+      }, reducedMotion ? 850 : def.ms);
     },
     [reducedMotion]
   );
@@ -132,12 +133,16 @@ function WebsiteShell() {
 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") {
         e.preventDefault();
-        sfx.noise(420, 2200, 0.14, 0.16);
-        setLogsOpen((v) => !v);
+        setLogsOpen((v) => {
+          sfx.drawerWhoosh(!v);
+          return !v;
+        });
       } else if (!typing && (e.key === "`" || e.key === "~")) {
         e.preventDefault();
-        sfx.noise(420, 2200, 0.14, 0.16);
-        setLogsOpen((v) => !v);
+        setLogsOpen((v) => {
+          sfx.drawerWhoosh(!v);
+          return !v;
+        });
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -146,14 +151,14 @@ function WebsiteShell() {
 
   const scrollToSection = useCallback((id) => {
     setMobileMenuOpen(false);
-    sfx.click();
+    fireFx("nav");
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
       setActiveSection(id);
       addLog(`Scroll -> #${id}`);
     }
-  }, [addLog]);
+  }, [addLog, fireFx]);
 
   const handleToggleMute = () => {
     const nextMuted = !muted;
@@ -166,7 +171,7 @@ function WebsiteShell() {
   const handleCopyText = async (text, label) => {
     try {
       await navigator.clipboard.writeText(text);
-      fireFx("save");
+      fireFx("copy");
       addLog(lang === "fa" ? `کپی شد: ${label}` : `Copied: ${label}`);
     } catch {
       fireFx("err");
@@ -178,14 +183,14 @@ function WebsiteShell() {
     scanTimersRef.current.forEach(clearTimeout);
     scanTimersRef.current = [];
 
-    fireFx("start");
+    fireFx("scan");
     setScanning(true);
     setRevealedCount(0);
     addLog(lang === "fa" ? "اسکن مخازن متن‌باز آغاز شد." : "Open-source repo scan started.");
 
     REPOS.forEach((_, i) => {
       const id = setTimeout(() => {
-        sfx.tone(680 + i * 130, 1380 + i * 130, 0.07, "square", 0.08);
+        sfx.scanStep(i);
         setRevealedCount(i + 1);
       }, 260 * (i + 1));
       scanTimersRef.current.push(id);
@@ -194,7 +199,7 @@ function WebsiteShell() {
     const endId = setTimeout(() => {
       setScanning(false);
       setRevealedCount(99);
-      fireFx("ding", lang === "fa" ? "آماده!" : "READY!");
+      fireFx("open", lang === "fa" ? "آماده!" : "READY!");
       addLog(
         lang === "fa"
           ? `اسکن ${REPOS.length} مخزن کامل شد.`
@@ -240,20 +245,20 @@ function WebsiteShell() {
                 e.preventDefault();
                 scrollToSection("hero");
               }}
-              dir="ltr"
+              dir={lang === "fa" ? "rtl" : "ltr"}
               className="flex items-center gap-2.5 min-w-0 shrink-0"
             >
               <span
                 className="truncate"
                 style={{
-                  fontFamily: "var(--font-glitch)",
-                  fontSize: "clamp(16px, 2.5vw, 22px)",
-                  lineHeight: 1,
+                  fontFamily: lang === "fa" ? "var(--font-display-fa)" : "var(--font-glitch)",
+                  fontSize: lang === "fa" ? "clamp(20px, 3vw, 26px)" : "clamp(16px, 2.5vw, 22px)",
+                  lineHeight: 1.05,
                   color: "#F2EDE0",
                   textShadow: "2px 0 #FF2E93, -2px 0 #00E5FF"
                 }}
               >
-                {BRAND.mark}
+                {t(lang, BRAND.full)}
               </span>
               <span className="hidden md:inline-block px-2 py-0.5 text-[10px] font-mono font-bold bg-[#FFE600] text-[#0A0A0D] skew-x-[-8deg]">
                 OSS
@@ -312,8 +317,10 @@ function WebsiteShell() {
               <button
                 type="button"
                 onClick={() => {
-                  sfx.noise(420, 2200, 0.14, 0.16);
-                  setLogsOpen((v) => !v);
+                  setLogsOpen((v) => {
+                    sfx.drawerWhoosh(!v);
+                    return !v;
+                  });
                 }}
                 aria-label={lang === "fa" ? "ترمینال CLI و لاگ" : "Toggle CLI Drawer"}
                 title="CLI / Logs (~)"
@@ -418,7 +425,11 @@ function WebsiteShell() {
             <div className="flex flex-col gap-6 sm:gap-8">
               {/* Role Kicker Pill */}
               <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-block px-3 py-1 bg-[#FFE600] text-[#0A0A0D] font-mono text-xs sm:text-sm font-black skew-x-[-8deg] shadow-[-4px_4px_0_#FF2E93]">
+                <span
+                  className={`inline-block px-3 py-1 bg-[#FFE600] text-[#0A0A0D] text-xs sm:text-sm font-black skew-x-[-8deg] shadow-[-4px_4px_0_#FF2E93] ${
+                    lang === "fa" ? "" : "font-mono"
+                  }`}
+                >
                   {t(lang, HOME_COPY.kicker)}
                 </span>
                 <span className="font-mono text-xs text-[#00E5FF] font-bold">
@@ -426,13 +437,10 @@ function WebsiteShell() {
                 </span>
               </div>
 
-              {/* Stacked Miles Morales-Weight Full Name Lockup */}
-              <div dir="ltr" className="select-none" style={{ textAlign: lang === "fa" ? "right" : "left" }}>
-                <h1 className="m-0 flex flex-col" style={{ transform: "skewX(-4deg)" }}>
-                  <span className="hero-word hero-word-top">{BRAND.first}</span>
-                  <span className="hero-word hero-word-bot">{BRAND.last}</span>
-                </h1>
-              </div>
+              {/* Stacked Animated Miles Morales-Weight Full Name Lockup (EN & FA) */}
+              <h1 className="m-0 py-1 overflow-visible">
+                <GlitchTitle isFa={lang === "fa"} size="hero" />
+              </h1>
 
               {/* Concise Open-Source Mission Statement Box */}
               <div className="sv-box max-w-3xl flex flex-col gap-4">
@@ -454,6 +462,7 @@ function WebsiteShell() {
                     href={SOCIALS[0].href}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => fireFx("jump")}
                     className="sv-btn"
                     style={{ background: "#00E5FF", boxShadow: "-4px 4px 0 #FF2E93" }}
                   >
@@ -465,7 +474,7 @@ function WebsiteShell() {
                   <button
                     type="button"
                     onClick={() => {
-                      sfx.noise(420, 2200, 0.14, 0.16);
+                      sfx.drawerWhoosh(true);
                       setLogsOpen(true);
                     }}
                     className="sv-btn"
@@ -516,7 +525,7 @@ function WebsiteShell() {
                         key={cat.id}
                         type="button"
                         onClick={() => {
-                          sfx.click();
+                          fireFx("filter");
                           setActiveCategory(cat.id);
                         }}
                         className="sv-btn text-xs sm:text-sm"
@@ -578,7 +587,7 @@ function WebsiteShell() {
                     type="button"
                     className="sv-btn mt-4"
                     onClick={() => {
-                      fireFx("rewind");
+                      fireFx("reset");
                       setActiveCategory("all");
                       setSearchQuery("");
                     }}
@@ -597,8 +606,9 @@ function WebsiteShell() {
                       scanning={scanning}
                       revealed={idx < revealedCount}
                       selected={selectedRepo?.id === repo.id}
+                      onHover={() => sfx.hoverCard()}
                       onClick={(r) => {
-                        sfx.click();
+                        fireFx("open", r.name.toUpperCase());
                         setSelectedRepo(r);
                         addLog(`${lang === "fa" ? "مشاهده" : "Opened"}: ${r.name}`);
                       }}
@@ -704,16 +714,16 @@ function WebsiteShell() {
         <footer className="bg-[#050507] border-t-2 border-[#FF2E93] py-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <bdi
-                dir="ltr"
-                className="text-lg text-[#F2EDE0]"
+              <span
+                dir={lang === "fa" ? "rtl" : "ltr"}
+                className="text-lg sm:text-xl text-[#F2EDE0]"
                 style={{
-                  fontFamily: "var(--font-glitch)",
+                  fontFamily: lang === "fa" ? "var(--font-display-fa)" : "var(--font-glitch)",
                   textShadow: "1.5px 0 #FF2E93, -1.5px 0 #00E5FF"
                 }}
               >
-                {BRAND.mark}
-              </bdi>
+                {t(lang, BRAND.full)}
+              </span>
               <span className="font-mono text-xs text-[#B8B2D0]">
                 {lang === "fa"
                   ? "توسعه‌دهنده متن‌باز · MIT / Apache-2.0"
@@ -759,7 +769,7 @@ function WebsiteShell() {
         repo={selectedRepo}
         lang={lang}
         onClose={() => {
-          sfx.click();
+          sfx.closeModal();
           setSelectedRepo(null);
         }}
         onCopyClone={(r) => handleCopyText(r.clone, `${r.name} clone`)}
@@ -768,7 +778,10 @@ function WebsiteShell() {
       {/* Slide-out CLI & Logs Drawer */}
       <LogTerminalDrawer
         open={logsOpen}
-        onClose={() => setLogsOpen(false)}
+        onClose={() => {
+          sfx.drawerWhoosh(false);
+          setLogsOpen(false);
+        }}
         logs={logs}
         onClearLogs={() =>
           setLogs([
@@ -784,7 +797,7 @@ function WebsiteShell() {
         onOpenRepo={(r) => {
           setLogsOpen(false);
           setSelectedRepo(r);
-          fireFx("ding");
+          fireFx("open", r.name.toUpperCase());
         }}
         onToggleLang={toggle}
         onTriggerFx={fireFx}

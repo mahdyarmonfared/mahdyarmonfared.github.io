@@ -1,74 +1,74 @@
 export const FX_DEFS = {
   jump: {
-    ms: 1050,
+    ms: 1000,
     cls: "fx-jump",
     bars: 10,
     blocks: 16,
-    word: { fa: "بوم!", en: "BOOM!" },
+    word: { fa: "گیت‌هاب!", en: "PORTAL!" },
     cols: ["#F2EDE0", "#00E5FF", "#FF2E93", "#FFE600"]
   },
-  start: {
-    ms: 680,
+  scan: {
+    ms: 660,
     cls: "fx-mini",
     bars: 5,
-    blocks: 6,
-    word: { fa: "ویژژ!", en: "SCAN!" },
+    blocks: 7,
+    word: { fa: "اسکن!", en: "SCAN!" },
     cols: ["#00E5FF", "#F2EDE0"]
   },
-  ding: {
-    ms: 620,
+  open: {
+    ms: 560,
     cls: "fx-mini",
     bars: 4,
     blocks: 8,
-    word: { fa: "دینگ!", en: "OPENED!" },
+    word: { fa: "باز شد!", en: "OPENED!" },
     cols: ["#B6FF3B", "#00E5FF"]
   },
-  wipe: {
-    ms: 820,
-    cls: "fx-wipe",
-    bars: 7,
-    blocks: 0,
-    word: { fa: "فِشش!", en: "WIPED!" },
-    cols: ["#00E5FF", "#F2EDE0"]
-  },
-  rewind: {
-    ms: 820,
-    cls: "fx-rewind",
-    bars: 8,
-    blocks: 6,
-    word: { fa: "برگشت!", en: "RESET!" },
-    cols: ["#FFE600", "#00E5FF"],
-    dir: -1
-  },
-  err: {
-    ms: 720,
-    cls: "fx-err",
-    bars: 5,
-    blocks: 10,
-    word: { fa: "خطا!", en: "NOPE!" },
-    cols: ["#FF2E93", "#F2EDE0"]
-  },
-  save: {
-    ms: 620,
+  copy: {
+    ms: 580,
     cls: "fx-mini",
     bars: 4,
     blocks: 6,
     word: { fa: "کپی شد!", en: "COPIED!" },
     cols: ["#B6FF3B", "#FFE600"]
   },
-  cut: {
-    ms: 280,
+  reset: {
+    ms: 760,
+    cls: "fx-rewind",
+    bars: 8,
+    blocks: 6,
+    word: { fa: "ریست!", en: "RESET!" },
+    cols: ["#FFE600", "#00E5FF"],
+    dir: -1
+  },
+  err: {
+    ms: 680,
+    cls: "fx-err",
+    bars: 5,
+    blocks: 10,
+    word: { fa: "خطا!", en: "ERR!" },
+    cols: ["#FF2E93", "#F2EDE0"]
+  },
+  nav: {
+    ms: 260,
     cls: "fx-cut",
     bars: 3,
     blocks: 0,
     word: null,
-    cols: ["#F2EDE0", "#FF2E93"]
+    cols: ["#00E5FF", "#FF2E93"]
+  },
+  filter: {
+    ms: 240,
+    cls: "fx-cut",
+    bars: 3,
+    blocks: 4,
+    word: null,
+    cols: ["#FFE600", "#00E5FF"]
   }
 };
 
-// Pre-seeded deterministic bars and blocks per DESIGN.md (zero random jitter per frame)
+// Pre-seeded deterministic glitch bars and blocks (zero random frame thrash)
 function buildFxGeometry() {
-  let s = 7;
+  let s = 13;
   const r = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
   const out = {};
 
@@ -79,22 +79,22 @@ function buildFxGeometry() {
     const blocks = [];
 
     for (let i = 0; i < d.bars; i++) {
-      const h = 2 + r() * 7;
+      const h = 2 + r() * 6.5;
       const top = r() * (100 - h);
-      const dx = Math.round((30 + r() * 170) * (r() < 0.5 ? -1 : 1) * dir);
+      const dx = Math.round((32 + r() * 165) * (r() < 0.5 ? -1 : 1) * dir);
       bars.push({
         top: `${top.toFixed(1)}%`,
         height: `${h.toFixed(1)}%`,
         background: d.cols[i % d.cols.length],
         "--dx": `${dx}px`,
-        animationDelay: `${Math.round(r() * d.ms * 0.4)}ms`,
+        animationDelay: `${Math.round(r() * d.ms * 0.35)}ms`,
         animationDuration: `${Math.round(d.ms * 0.8)}ms`
       });
     }
 
     for (let i = 0; i < d.blocks; i++) {
       const w = 14 + Math.round(r() * 54);
-      const h2 = 10 + Math.round(r() * 38);
+      const h2 = 10 + Math.round(r() * 34);
       blocks.push({
         left: `${(r() * 94).toFixed(1)}%`,
         top: `${(r() * 92).toFixed(1)}%`,
@@ -102,8 +102,8 @@ function buildFxGeometry() {
         height: `${h2}px`,
         background: d.cols[(i + 1) % d.cols.length],
         "--dx": `${Math.round((r() - 0.5) * 80)}px`,
-        animationDelay: `${Math.round(r() * d.ms * 0.5)}ms`,
-        animationDuration: `${Math.round(d.ms * 0.7)}ms`
+        animationDelay: `${Math.round(r() * d.ms * 0.45)}ms`,
+        animationDuration: `${Math.round(d.ms * 0.72)}ms`
       });
     }
 

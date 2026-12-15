@@ -1,9 +1,15 @@
-const LS_SOUND_KEY = "monfared_sfx_v3";
+const LS_SOUND_KEY = "monfared_sfx_v4";
 
-class SfxEngine {
+/**
+ * Custom Web Audio Synthesizer designed specifically for the
+ * Mahdyar Monfared Spider-Verse Open-Source Website UI/UX.
+ * Zero external audio assets — 100% procedural synthesis.
+ */
+class WebGlitchSfx {
   constructor() {
     this.ctx = null;
     this.timers = [];
+    this.lastHoverAt = 0;
     this.muted =
       typeof window !== "undefined" && localStorage.getItem(LS_SOUND_KEY) === "muted";
   }
@@ -32,99 +38,171 @@ class SfxEngine {
     }
   }
 
-  tone(from, to, dur, type = "sine", vol = 0.14, delay = 0) {
-    const a = this.ensureCtx();
-    if (!a) return;
-    const t = a.currentTime + delay;
-    const o = a.createOscillator();
-    const g = a.createGain();
+  osc(fromFreq, toFreq, dur, type = "sine", vol = 0.12, delay = 0) {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime + delay;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
     o.type = type;
-    o.frequency.setValueAtTime(from, t);
-    o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + dur);
-    g.gain.setValueAtTime(vol, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.frequency.setValueAtTime(Math.max(24, fromFreq), t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(24, toFreq), t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + Math.min(0.01, dur * 0.2));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g);
-    g.connect(a.destination);
+    g.connect(ctx.destination);
     o.start(t);
-    o.stop(t + dur);
+    o.stop(t + dur + 0.01);
   }
 
-  noise(from, to, dur, vol = 0.14) {
-    const a = this.ensureCtx();
-    if (!a) return;
-    const n = Math.floor(a.sampleRate * dur);
-    const b = a.createBuffer(1, n, a.sampleRate);
-    const d = b.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-    const s = a.createBufferSource();
-    const f = a.createBiquadFilter();
-    const g = a.createGain();
-    const t = a.currentTime;
-    s.buffer = b;
-    f.type = "bandpass";
-    f.frequency.setValueAtTime(from, t);
-    f.frequency.exponentialRampToValueAtTime(Math.max(40, to), t + dur);
+  sprayNoise(fromHz, toHz, dur, vol = 0.14, q = 1.4, delay = 0) {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const frames = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, frames, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < frames; i++) data[i] = Math.random() * 2 - 1;
+
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.value = q;
+    const t = ctx.currentTime + delay;
+    filter.frequency.setValueAtTime(Math.max(60, fromHz), t);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(60, toHz), t + dur);
+
+    const g = ctx.createGain();
     g.gain.setValueAtTime(vol, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    s.connect(f);
-    f.connect(g);
-    g.connect(a.destination);
-    s.start(t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    src.connect(filter);
+    filter.connect(g);
+    g.connect(ctx.destination);
+    src.start(t);
   }
 
-  click() {
-    this.tone(520, 1240, 0.075, "sine", 0.12);
-  }
-
-  burst(n, gap, lo, hi, vol) {
-    for (let i = 0; i < n; i++) {
+  sparkBurst(count, gapMs, minHz, maxHz, vol = 0.08) {
+    for (let i = 0; i < count; i++) {
       const id = setTimeout(() => {
-        const f = lo + Math.random() * (hi - lo);
-        this.noise(f, f * 0.3, 0.065, vol);
-        if (i % 2) this.tone(f / 8, f / 16, 0.055, "square", vol * 0.4);
-      }, i * gap);
+        const f = minHz + Math.random() * (maxHz - minHz);
+        this.sprayNoise(f, f * 0.45, 0.045, vol, 2.2);
+        if (i % 2 === 0) {
+          this.osc(f * 0.25, f * 0.12, 0.04, "triangle", vol * 0.45);
+        }
+      }, i * gapMs);
       this.timers.push(id);
     }
   }
 
-  glitch(name) {
+  // Soft tactile switch click
+  click() {
+    this.osc(720, 1480, 0.045, "triangle", 0.09);
+    this.sprayNoise(2200, 4800, 0.03, 0.04, 3.0);
+  }
+
+  // Subtle throttled card hover micro-snap
+  hoverCard() {
+    const now = performance.now();
+    if (now - this.lastHoverAt < 95) return;
+    this.lastHoverAt = now;
+    this.osc(440, 880, 0.035, "sine", 0.045);
+    this.sprayNoise(3400, 5600, 0.025, 0.025, 4.0);
+  }
+
+  // Navbar section scroll zip
+  navZip() {
+    this.osc(320, 920, 0.09, "triangle", 0.09);
+    this.sprayNoise(900, 3200, 0.08, 0.07, 1.8);
+  }
+
+  // Filter pill tactile pop
+  filterPop() {
+    this.osc(580, 1180, 0.06, "sine", 0.09);
+    this.osc(870, 1420, 0.05, "triangle", 0.05, 0.025);
+  }
+
+  // Modal open (Spider-Verse chromatic portal snap)
+  openRepo() {
+    this.osc(180, 62, 0.16, "sine", 0.2);
+    this.osc(523.25, 659.25, 0.09, "triangle", 0.09, 0.02);
+    this.osc(783.99, 1046.5, 0.12, "triangle", 0.08, 0.07);
+    this.sprayNoise(1800, 5200, 0.11, 0.08, 1.8);
+  }
+
+  // Modal close reverse zip
+  closeModal() {
+    this.osc(520, 140, 0.09, "triangle", 0.09);
+    this.sprayNoise(2400, 480, 0.07, 0.06, 2.0);
+  }
+
+  // Copy git clone or email shimmer
+  copySuccess() {
+    this.osc(659.25, 987.77, 0.08, "triangle", 0.12);
+    this.osc(987.77, 1318.5, 0.11, "sine", 0.1, 0.055);
+    this.sparkBurst(2, 55, 2400, 5400, 0.06);
+  }
+
+  // CLI Drawer slide-open/close swoosh
+  drawerWhoosh(opening = true) {
+    if (opening) {
+      this.sprayNoise(350, 2900, 0.14, 0.11, 1.5);
+      this.osc(240, 640, 0.11, "sawtooth", 0.05);
+    } else {
+      this.sprayNoise(2400, 320, 0.12, 0.09, 1.5);
+      this.osc(520, 200, 0.09, "sawtooth", 0.04);
+    }
+  }
+
+  // Sequential radar step tick while scanning repos
+  scanStep(index) {
+    const base = 540 + index * 115;
+    this.osc(base, base * 1.45, 0.06, "square", 0.055);
+    this.sprayNoise(1800 + index * 300, 4400, 0.035, 0.035, 3.0);
+  }
+
+  // Full FX sound mapper
+  playFx(name) {
     if (this.muted) return;
     switch (name) {
       case "jump":
-        this.tone(160, 32, 0.55, "sine", 0.35);
-        this.noise(900, 110, 0.35, 0.25);
-        this.burst(6, 85, 800, 3800, 0.16);
+        // Deep comic sub drop + chromatic static crackle
+        this.osc(170, 34, 0.52, "sine", 0.28);
+        this.osc(440, 1240, 0.14, "sawtooth", 0.07, 0.04);
+        this.sprayNoise(950, 140, 0.34, 0.2, 1.1);
+        this.sparkBurst(6, 75, 1100, 4400, 0.12);
         break;
-      case "start":
-        this.noise(240, 3800, 0.42, 0.2);
-        this.burst(3, 80, 1400, 4500, 0.12);
+      case "scan":
+        this.sprayNoise(280, 4200, 0.38, 0.16, 1.4);
+        this.osc(300, 960, 0.22, "sawtooth", 0.06);
+        this.sparkBurst(3, 70, 1500, 4800, 0.09);
         break;
-      case "ding":
-        [523, 659, 784].forEach((f, i) =>
-          this.tone(f, f, 0.12, "square", 0.08, i * 0.08)
-        );
-        this.burst(2, 70, 2800, 5600, 0.08);
+      case "open":
+        this.openRepo();
         break;
-      case "wipe":
-        this.noise(3200, 250, 0.42, 0.22);
-        this.burst(4, 90, 500, 2400, 0.12);
+      case "copy":
+        this.copySuccess();
         break;
-      case "rewind":
-        this.tone(860, 200, 0.36, "sawtooth", 0.12);
-        this.burst(5, 70, 600, 2800, 0.12);
+      case "reset":
+        this.osc(780, 210, 0.28, "sawtooth", 0.1);
+        this.sprayNoise(2600, 360, 0.24, 0.12, 1.5);
+        this.sparkBurst(4, 65, 600, 2600, 0.08);
         break;
       case "err":
-        this.tone(220, 175, 0.14, "square", 0.1);
-        this.tone(160, 110, 0.18, "square", 0.1, 0.15);
-        this.burst(3, 75, 300, 1400, 0.14);
+        this.osc(210, 150, 0.13, "square", 0.1);
+        this.osc(145, 95, 0.18, "square", 0.1, 0.14);
+        this.sparkBurst(3, 65, 320, 1350, 0.11);
         break;
-      case "save":
-        this.tone(600, 1200, 0.11, "triangle", 0.18);
-        this.burst(2, 60, 2000, 4800, 0.09);
+      case "nav":
+        this.navZip();
         break;
-      case "cut":
+      case "filter":
+        this.filterPop();
+        break;
       default:
-        this.noise(600, 2400, 0.09, 0.1);
+        this.click();
         break;
     }
   }
@@ -135,4 +213,4 @@ class SfxEngine {
   }
 }
 
-export const sfx = new SfxEngine();
+export const sfx = new WebGlitchSfx();

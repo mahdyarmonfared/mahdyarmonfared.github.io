@@ -64,8 +64,8 @@ export function LogTerminalDrawer({
         pushCli(
           "out",
           lang === "fa"
-            ? "دستورات: help · repos · open <نام یا شماره> · about · contact · lang · glitch <jump|start|wipe|err> · clear"
-            : "commands: help · repos · open <name|index> · about · contact · lang · glitch <jump|start|wipe|err> · clear"
+            ? "دستورات: help · repos · open <نام یا شماره> · about · contact · lang · glitch <jump|scan|open|copy|reset|err> · clear"
+            : "commands: help · repos · open <name|index> · about · contact · lang · glitch <jump|scan|open|copy|reset|err> · clear"
         );
         break;
       case "repos":
@@ -110,7 +110,7 @@ export function LogTerminalDrawer({
         pushCli("out", lang === "fa" ? "Switched to English." : "زبان به فارسی تغییر کرد.");
         break;
       case "glitch": {
-        const mode = ["jump", "start", "ding", "wipe", "rewind", "err", "save", "cut"].includes(arg)
+        const mode = ["jump", "scan", "open", "copy", "reset", "err", "nav", "filter"].includes(arg)
           ? arg
           : "jump";
         onTriggerFx(mode);
@@ -207,7 +207,7 @@ export function LogTerminalDrawer({
         <button
           type="button"
           onClick={() => {
-            onTriggerFx("wipe");
+            onTriggerFx("reset");
             onClearLogs();
           }}
           className="text-[11px] font-mono text-[#00E5FF] hover:text-[#FFE600] underline cursor-pointer"
