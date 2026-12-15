@@ -22,17 +22,15 @@ export function GraffitiBg() {
           <pattern id="sv-half" width="9" height="9" patternUnits="userSpaceOnUse">
             <circle cx="4.5" cy="4.5" r="2" fill="#2A2A33" />
           </pattern>
-          <radialGradient id="sv-vig" cx="50%" cy="45%" r="65%">
+          <radialGradient id="sv-vig" cx="50%" cy="45%" r="68%">
             <stop offset="35%" stopColor="#000" stopOpacity="0" />
-            <stop offset="100%" stopColor="#000" stopOpacity="0.76" />
+            <stop offset="100%" stopColor="#000" stopOpacity="0.78" />
           </radialGradient>
         </defs>
 
         {/* Base wall & bricks */}
         <rect width="1400" height="900" fill="#0A0A0D" />
         <rect width="1400" height="900" fill="url(#sv-brick)" />
-
-        {/* Subtle static dot grain (lightweight pattern, zero per-frame SVG filters) */}
         <rect width="1400" height="900" fill="url(#sv-half)" opacity="0.14" />
 
         {/* Open-Source night-alley graffiti layer */}
@@ -74,13 +72,34 @@ export function GraffitiBg() {
             <path d="M1085 268h185M1085 298h125" stroke="#F2EDE0" strokeWidth="4" />
           </g>
 
-          {/* Main wall tag: MONFARED */}
-          <g transform="rotate(-8 120 350)">
+          {/* Main stacked Miles Morales-weight wall tag: MAHDYAR MONFARED */}
+          <g transform="rotate(-8 110 310)">
             <text
-              x="120"
-              y="350"
+              x="110"
+              y="250"
               fontFamily="'Permanent Marker', cursive"
-              fontSize="165"
+              fontSize="120"
+              fill="#FFE600"
+              fillOpacity="0.24"
+              stroke="none"
+            >
+              mahdyar
+            </text>
+            <text
+              x="102"
+              y="244"
+              fontFamily="'Permanent Marker', cursive"
+              fontSize="120"
+              stroke="#FF2E93"
+              strokeWidth="3"
+            >
+              mahdyar
+            </text>
+            <text
+              x="150"
+              y="375"
+              fontFamily="'Permanent Marker', cursive"
+              fontSize="140"
               fill="#FF2E93"
               fillOpacity="0.28"
               stroke="none"
@@ -88,10 +107,10 @@ export function GraffitiBg() {
               monfared
             </text>
             <text
-              x="112"
-              y="342"
+              x="142"
+              y="368"
               fontFamily="'Permanent Marker', cursive"
-              fontSize="165"
+              fontSize="140"
               stroke="#00E5FF"
               strokeWidth="3.5"
             >
@@ -100,12 +119,12 @@ export function GraffitiBg() {
           </g>
 
           {/* Paint drips under tag */}
-          <path d="M210 395v80M330 400v130M470 392v60M640 380v100" stroke="#FF2E93" strokeWidth="8" />
+          <path d="M210 415v80M330 420v130M470 412v60M640 400v100" stroke="#FF2E93" strokeWidth="8" />
           <g fill="#FF2E93" stroke="none">
-            <circle cx="210" cy="482" r="9" />
-            <circle cx="330" cy="536" r="9" />
-            <circle cx="470" cy="458" r="8" />
-            <circle cx="640" cy="486" r="9" />
+            <circle cx="210" cy="502" r="9" />
+            <circle cx="330" cy="556" r="9" />
+            <circle cx="470" cy="478" r="8" />
+            <circle cx="640" cy="506" r="9" />
           </g>
 
           {/* Crown */}
@@ -153,29 +172,29 @@ export function GraffitiBg() {
           {/* Code & hex stencil tags */}
           <text
             x="70"
-            y="610"
+            y="625"
             fontFamily="'Permanent Marker', cursive"
             fontSize="48"
             fill="#FFE600"
             stroke="none"
-            transform="rotate(-5 70 610)"
+            transform="rotate(-5 70 625)"
           >
             &lt;OPEN/&gt;
           </text>
           <text
             x="70"
-            y="690"
+            y="705"
             fontFamily="'Permanent Marker', cursive"
             fontSize="48"
             fill="#00E5FF"
             stroke="none"
-            transform="rotate(-3 70 690)"
+            transform="rotate(-3 70 705)"
           >
             0xFF2E93
           </text>
           <text
             x="70"
-            y="775"
+            y="790"
             fontFamily="'Permanent Marker', cursive"
             fontSize="48"
             fill="#F2EDE0"
@@ -183,7 +202,7 @@ export function GraffitiBg() {
           >
             GIT PUSH
           </text>
-          <path d="M60 762l255-18" stroke="#FF2E93" strokeWidth="7" />
+          <path d="M60 777l255-18" stroke="#FF2E93" strokeWidth="7" />
 
           {/* Lightning bolt */}
           <path

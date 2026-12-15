@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ MONFARED — OPEN-SOURCE DEVELOPER
+# ⚡ MAHDYAR MONFARED — OPEN-SOURCE DEVELOPER
 
 **Local-First CLI Tools, Runtime Security & Developer Utilities**
 
@@ -32,9 +32,10 @@ Official open-source developer portfolio for **Mahdyar Monfared**. Designed with
 
 ## 🚀 Key UI/UX Capabilities
 
-- **Frameless App-Shell & Configurable Icon Rail**: Switch navigation rail position between Left, Right, and Bottom (`HOME`, `REPOS`, `ABOUT`, `CONFIG`), with adaptive mobile bottom navigation.
-- **Static Night-Alley Graffiti Backdrop**: Pre-baked SVG brick & street graffiti wall with zero per-frame SVG filter overhead.
-- **Per-Action Glitch FX & Dimension-Jump Startup Loader**: Respects `prefers-reduced-motion` and user motion toggles in Settings.
+- **Sticky Website Navigation & Mobile Drawer**: Clean horizontal header (`Home`, `Open Source`, `About`, `Contact`) with scroll-spy highlighting, adaptive mobile menu drawer, and smooth section navigation.
+- **Miles Morales–Inspired Full Name Lockup**: Stacked `MAHDYAR / MONFARED` glitch typography on the hero and dimension-jump startup loader.
+- **Static Night-Alley Graffiti Backdrop**: Pre-baked SVG brick & `mahdyar monfared` street graffiti wall with zero per-frame SVG filter overhead.
+- **Per-Action Glitch FX & Dimension-Jump Startup Loader**: Respects `prefers-reduced-motion` and provides an interactive toggle.
 - **Web Audio API Synthesizer**: Procedural click, scan, error, wipe, and jump effects with instant Mute control.
 - **Built-in Logs & CLI Drawer**: Press `Ctrl+L` or `~` (or click the Logs icon) to inspect live UI events and run quick repository commands (`help`, `repos`, `open <repo>`, `glitch`).
 - **Bilingual RTL / LTR**: Seamless switching between Persian (`fa`, RTL) and English (`en`, LTR).

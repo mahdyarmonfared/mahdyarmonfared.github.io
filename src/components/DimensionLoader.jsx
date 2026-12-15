@@ -1,5 +1,18 @@
 import { useEffect, useRef } from "react";
 
+function GlitchWord({ text, className = "" }) {
+  return (
+    <div className={`ld-lg ${className}`} aria-hidden="true">
+      <span className="ld-l0">{text}</span>
+      <span className="ld-lc">{text}</span>
+      <span className="ld-lm">{text}</span>
+      <span className="ld-s1">{text}</span>
+      <span className="ld-s2">{text}</span>
+      <span className="ld-s3">{text}</span>
+    </div>
+  );
+}
+
 export function DimensionLoader({ lang, onFinish }) {
   const finishRef = useRef(onFinish);
   finishRef.current = onFinish;
@@ -21,10 +34,10 @@ export function DimensionLoader({ lang, onFinish }) {
 
   return (
     <div
-      onClick={onFinish}
+      onClick={() => finishRef.current?.()}
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#0A0A0D] text-[#F2EDE0] cursor-pointer select-none"
       role="status"
-      aria-label={lang === "fa" ? "در حال ورود به پورتفولیو" : "Entering portfolio"}
+      aria-label={lang === "fa" ? "در حال ورود به وب‌سایت مهدیار منفرد" : "Entering Mahdyar Monfared portfolio"}
     >
       {/* Pre-baked rings + halftone wall backdrop */}
       <svg
@@ -48,29 +61,29 @@ export function DimensionLoader({ lang, onFinish }) {
           </radialGradient>
         </defs>
         <rect width="640" height="420" fill="url(#ldbrick)" />
-        <g opacity="0.38" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <g opacity="0.36" fill="none" strokeLinecap="round" strokeLinejoin="round">
           <text
-            x="28"
-            y="108"
+            x="24"
+            y="100"
             fontFamily="'Permanent Marker', cursive"
-            fontSize="58"
+            fontSize="44"
             fill="#FF2E93"
             fillOpacity="0.3"
             stroke="none"
-            transform="rotate(-8 28 108)"
+            transform="rotate(-8 24 100)"
           >
-            monfared
+            mahdyar monfared
           </text>
           <text
-            x="22"
-            y="102"
+            x="18"
+            y="95"
             fontFamily="'Permanent Marker', cursive"
-            fontSize="58"
+            fontSize="44"
             stroke="#00E5FF"
-            strokeWidth="2"
-            transform="rotate(-8 22 102)"
+            strokeWidth="1.8"
+            transform="rotate(-8 18 95)"
           >
-            monfared
+            mahdyar monfared
           </text>
           <path d="M470 60l12-34 18 22 18-32 18 32 18-22 12 34z" stroke="#FFE600" strokeWidth="3" />
           <text
@@ -105,7 +118,7 @@ export function DimensionLoader({ lang, onFinish }) {
             <circle
               cx="320"
               cy="190"
-              r="132"
+              r="142"
               stroke="#00E5FF"
               strokeWidth="3"
               strokeDasharray="34 18 6 18"
@@ -114,7 +127,7 @@ export function DimensionLoader({ lang, onFinish }) {
             <circle
               cx="320"
               cy="190"
-              r="104"
+              r="112"
               stroke="#FFE600"
               strokeWidth="2"
               strokeDasharray="10 14"
@@ -125,7 +138,7 @@ export function DimensionLoader({ lang, onFinish }) {
             <circle
               cx="320"
               cy="190"
-              r="118"
+              r="126"
               stroke="#FF2E93"
               strokeWidth="3"
               strokeDasharray="60 22 14 22"
@@ -134,7 +147,7 @@ export function DimensionLoader({ lang, onFinish }) {
             <circle
               cx="320"
               cy="190"
-              r="150"
+              r="160"
               stroke="#F2EDE0"
               strokeWidth="1.5"
               strokeDasharray="4 20"
@@ -142,33 +155,29 @@ export function DimensionLoader({ lang, onFinish }) {
             />
           </g>
           <g className="ld-pulse">
-            <circle cx="320" cy="190" r="140" stroke="#F2EDE0" strokeWidth="6" />
-            <circle cx="320" cy="190" r="128" stroke="#00E5FF" strokeWidth="3" />
-            <circle cx="320" cy="190" r="152" stroke="#FF2E93" strokeWidth="3" />
+            <circle cx="320" cy="190" r="145" stroke="#F2EDE0" strokeWidth="6" />
+            <circle cx="320" cy="190" r="132" stroke="#00E5FF" strokeWidth="3" />
+            <circle cx="320" cy="190" r="158" stroke="#FF2E93" strokeWidth="3" />
           </g>
         </g>
       </svg>
 
-      {/* Glitch split center wordmark */}
+      {/* Stacked Miles Morales-style Glitch Name Lockup */}
       <div className="relative z-10 flex flex-col items-center px-4" dir="ltr">
-        <div className="ld-lg" aria-hidden="true">
-          <span className="ld-l0">MONFARED</span>
-          <span className="ld-lc">MONFARED</span>
-          <span className="ld-lm">MONFARED</span>
-          <span className="ld-s1">MONFARED</span>
-          <span className="ld-s2">MONFARED</span>
-          <span className="ld-s3">MONFARED</span>
+        <div className="flex flex-col items-center -space-y-2 sm:-space-y-3">
+          <GlitchWord text="MAHDYAR" className="ld-lg-stack" />
+          <GlitchWord text="MONFARED" className="ld-lg-stack ld-lg-yellow" />
         </div>
 
         <p
           dir={lang === "fa" ? "rtl" : "ltr"}
-          className="mt-6 text-center text-xl sm:text-2xl text-[#F2EDE0]"
+          className="mt-5 text-center text-lg sm:text-2xl text-[#F2EDE0]"
           style={{
             fontFamily: lang === "fa" ? "var(--font-display-fa)" : "var(--font-display-en)",
             textShadow: "2px 0 #FF2E93, -2px 0 #00E5FF"
           }}
         >
-          {lang === "fa" ? "در حال پرش به دنیای متن‌باز…" : "JUMPING TO OPEN SOURCE…"}
+          {lang === "fa" ? "در حال ورود به دنیای متن‌باز…" : "JUMPING TO OPEN SOURCE…"}
         </p>
 
         <div className="mt-4 w-56 sm:w-72 h-3.5 bg-[#15151B] border-2 border-[#F2EDE0]">

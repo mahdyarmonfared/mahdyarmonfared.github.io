@@ -1,7 +1,9 @@
 export const t = (lang, b) => (lang === "fa" ? b.fa : b.en);
 
 export const BRAND = {
-  mark: "MONFARED",
+  first: "MAHDYAR",
+  last: "MONFARED",
+  mark: "MAHDYAR MONFARED",
   full: { en: "Mahdyar Monfared", fa: "مهدیار منفرد" },
   role: { en: "OPEN-SOURCE DEVELOPER", fa: "توسعه‌دهنده متن‌باز" },
   location: { en: "Mashhad, Iran", fa: "مشهد، ایران" },
@@ -16,29 +18,25 @@ export const SOCIALS = [
 ];
 
 export const NAV_ITEMS = [
-  { id: "home", label: { fa: "خانه", en: "HOME" } },
-  { id: "repos", label: { fa: "مخازن", en: "REPOS" } },
-  { id: "about", label: { fa: "درباره", en: "ABOUT" } },
-  { id: "settings", label: { fa: "تنظیمات", en: "CONFIG" }, push: true }
+  { id: "hero", label: { fa: "خانه", en: "Home" } },
+  { id: "repos", label: { fa: "مخازن", en: "Open Source" } },
+  { id: "about", label: { fa: "درباره من", en: "About" } },
+  { id: "contact", label: { fa: "تماس", en: "Contact" } }
 ];
 
 export const HOME_COPY = {
-  bannerTitle: {
-    fa: "مهندسی ابزارهای آزاد و متن‌باز",
-    en: "BUILDING OPEN-SOURCE TOOLS"
+  kicker: {
+    fa: "مهدیار منفرد · توسعه‌دهنده انحصاری متن‌باز",
+    en: "OPEN-SOURCE DEVELOPER // CLI, SECURITY & LOCAL TOOLS"
   },
   bannerSub: {
-    fa: "ابزارهای خط فرمان، امنیت و یوتیلیتی‌های سریع و بدون وابستگی اضافه",
-    en: "Fast, zero-bloat CLI tools, runtime security guards, and local-first utilities."
+    fa: "ساخت ابزارهای خط فرمان، سیستم‌های امنیت زمان اجرا و نرم‌افزارهای آزاد، سبک و بدون تله‌متری.",
+    en: "Building fast, zero-bloat CLI utilities, runtime security guards, and local-first open-source software."
   },
-  heading: {
-    fa: "کدوم ریپو؟",
-    en: "PICK A REPO"
-  },
-  ctaRepos: { fa: "همه مخازن", en: "ALL REPOS" },
-  ctaScan: { fa: "اسکن مخازن", en: "SCAN REPOS" },
-  ctaGithub: { fa: "گیت‌هاب", en: "GITHUB" },
-  quickLogs: { fa: "ترمینال و لاگ", en: "LOGS / CLI" }
+  ctaRepos: { fa: "مشاهده پروژه‌ها", en: "Browse Open Source" },
+  ctaGithub: { fa: "پروفایل گیت‌هاب", en: "GitHub Profile" },
+  ctaScan: { fa: "اسکن مخازن", en: "Scan Repos" },
+  quickLogs: { fa: "ترمینال CLI", en: "CLI Drawer (~)" }
 };
 
 export const REPO_CATEGORIES = [

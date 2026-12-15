@@ -5,18 +5,30 @@
   box-sizing: border-box;
 }
 
-html,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--ground);
+  color: var(--chalk);
+  font-family: var(--font-body);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body,
 #root {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
   background: var(--ground);
   color: var(--chalk);
   font-family: var(--font-body);
-  color-scheme: dark;
-  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
 }
 
 a {
@@ -49,112 +61,48 @@ select {
   color: var(--ground);
 }
 
-/* Disable text selection on UI chrome, keep selectable in code, terminal, and repo text */
-.ui-noselect {
-  user-select: none;
-}
-
 .selectable {
   user-select: text;
 }
 
-/* Scrollbar styling */
-.sv-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #2c2c38 transparent;
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
-.sv-scroll::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+::-webkit-scrollbar-track {
+  background: #050507;
 }
-.sv-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.sv-scroll::-webkit-scrollbar-thumb {
-  background: #2c2c38;
+::-webkit-scrollbar-thumb {
+  background: #2b2b38;
   border-radius: 2px;
 }
-.sv-scroll::-webkit-scrollbar-thumb:hover {
+::-webkit-scrollbar-thumb:hover {
   background: var(--magenta);
 }
 
-/* Layout body & Rail */
-.sv-body {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  direction: ltr;
-  overflow: hidden;
-}
-.sv-body.pos-right {
-  flex-direction: row-reverse;
-}
-.sv-body.pos-bottom {
-  flex-direction: column-reverse;
-}
-
-.sv-rail {
-  direction: rtl;
-  flex: none;
-  width: 86px;
-  display: flex;
-  flex-direction: column;
+/* Sticky Website Navbar Links */
+.sv-navlink {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 0;
-  background: var(--rail);
-  border-right: 2px solid #1c1c24;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-.pos-right .sv-rail {
-  border-right: 0;
-  border-left: 2px solid #1c1c24;
-}
-.pos-bottom .sv-rail {
-  width: auto;
-  flex-direction: row;
-  justify-content: center;
-  padding: 8px 10px;
   gap: 6px;
-  border: 0;
-  border-top: 2px solid #1c1c24;
-}
-
-.sv-push {
-  margin-top: auto;
-}
-.pos-bottom .sv-push {
-  margin-top: 0;
-}
-
-.sv-nav {
-  width: 68px;
-  min-height: 54px;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 4px;
+  padding: 6px 14px;
   border: 2px solid transparent;
   border-radius: var(--radius-sharp);
-  background: none;
+  font-size: 13px;
+  font-weight: 800;
   color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  transition: none;
+  white-space: nowrap;
 }
-.sv-nav:hover {
+.sv-navlink:hover {
   color: var(--cyan);
   animation: jit 0.3s steps(3);
 }
-.sv-nav[aria-current="page"] {
+.sv-navlink.is-active {
   background: var(--yellow);
   color: var(--ground);
-  box-shadow: var(--shadow-btn) var(--magenta);
+  border-color: var(--ground);
+  box-shadow: -3px 3px 0 var(--magenta);
 }
 
 /* Sharp Spider-Verse Buttons, Boxes, Inputs */
@@ -192,13 +140,13 @@ select {
   border: 2px solid var(--chalk);
   border-radius: var(--radius-sharp);
   box-shadow: var(--shadow-box) var(--magenta);
-  padding: 12px 14px;
+  padding: 16px 18px;
   min-width: 0;
   max-width: 100%;
 }
 @media (min-width: 640px) {
   .sv-box {
-    padding: 14px 18px;
+    padding: 20px 24px;
   }
 }
 
@@ -212,12 +160,30 @@ select {
   min-width: 0;
 }
 
-/* Headings */
+/* Hero Stacked Miles Morales Name Lockup */
+.hero-word {
+  display: block;
+  font-family: var(--font-glitch);
+  font-size: clamp(44px, 10.5vw, 118px);
+  line-height: 0.94;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.hero-word-top {
+  color: var(--chalk);
+  text-shadow: 4px 0 var(--magenta), -4px 0 var(--cyan), 0 6px 0 #000;
+}
+.hero-word-bot {
+  color: var(--yellow);
+  text-shadow: 4px 0 var(--magenta), -4px 0 var(--cyan), 0 6px 0 #000;
+}
+
+/* Section Headings */
 .sv-h {
   margin: 0;
   font-family: var(--font-display-fa);
   font-weight: 400;
-  font-size: clamp(28px, 4vw, 38px);
+  font-size: clamp(30px, 4.5vw, 44px);
   line-height: 1.15;
   color: var(--chalk);
   text-shadow: 2px 0 var(--magenta), -2px 0 var(--cyan), 0 3px 0 #000;
@@ -228,18 +194,10 @@ select {
   letter-spacing: 1.5px;
 }
 
-.sv-page {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding-inline: 6px;
-  animation: gin 0.35s steps(4) both;
-}
-
 /* Colored Halftone Repo Cards */
 .sv-card {
   position: relative;
-  height: 235px;
+  height: 245px;
   padding: 0;
   overflow: hidden;
   border: 3px solid #000;
@@ -291,7 +249,7 @@ select {
 }
 
 .sv-cap {
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
   top: 50%;
@@ -324,7 +282,7 @@ select {
 .fx-mini { animation: kmini 0.55s steps(1) both; }
 .fx-cut { animation: kcut 0.28s steps(1) both; }
 
-/* Loader classes (from Loading.dc.html) */
+/* Loader classes */
 .ld-lg {
   display: grid;
   place-items: center;
@@ -333,11 +291,15 @@ select {
 .ld-lg > * {
   grid-area: 1 / 1;
   font-family: var(--font-glitch);
-  font-size: clamp(48px, 11vw, 96px);
-  line-height: 1.1;
+  font-size: clamp(40px, 9.5vw, 82px);
+  line-height: 0.98;
   white-space: nowrap;
 }
+.ld-lg-stack > * {
+  font-size: clamp(34px, 8.8vw, 72px);
+}
 .ld-l0 { color: var(--chalk); }
+.ld-lg-yellow .ld-l0 { color: var(--yellow); }
 .ld-lc { color: var(--cyan); mix-blend-mode: screen; animation: ld-lc 2.2s steps(1) infinite; }
 .ld-lm { color: var(--magenta); mix-blend-mode: screen; animation: ld-lm 2.2s steps(1) infinite; }
 .ld-s1 { color: var(--chalk); clip-path: inset(16% 0 68% 0); animation: ld-s1 2.2s steps(1) infinite; }
@@ -365,7 +327,7 @@ select {
 .ld-za { animation: ld-za 1.5s steps(1) forwards; }
 .ld-zb { animation: ld-zb 1.5s steps(1) forwards; }
 
-/* Keyframes (steps() frame-stepped motion) */
+/* Keyframes */
 @keyframes jit {
   33% { translate: 2px -1px; }
   66% { translate: -2px 1px; }
@@ -447,7 +409,6 @@ select {
   45% { translate: 3px 0; }
   100% { filter: none; translate: 0; }
 }
-
 @keyframes ld-spin { to { transform: rotate(360deg); } }
 @keyframes ld-pulse {
   0%, 64% { transform: scale(0.2); opacity: 0; }
@@ -525,33 +486,6 @@ select {
   75%, 100% { opacity: 1; }
 }
 
-@media (max-width: 640px) {
-  .sv-body,
-  .sv-body.pos-right {
-    flex-direction: column-reverse;
-  }
-  .sv-rail,
-  .pos-right .sv-rail {
-    width: auto;
-    flex-direction: row;
-    justify-content: space-around;
-    padding: 6px 8px;
-    gap: 4px;
-    border: 0;
-    border-top: 2px solid #1c1c24;
-  }
-  .sv-push {
-    margin-top: 0;
-  }
-  .sv-nav {
-    width: auto;
-    flex: 1;
-    min-height: 48px;
-    font-size: 10px;
-    padding: 4px 2px;
-  }
-}
-
 .reduced-motion *,
 .reduced-motion *::before,
 .reduced-motion *::after {
@@ -565,6 +499,9 @@ select {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

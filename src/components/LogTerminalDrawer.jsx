@@ -21,8 +21,8 @@ export function LogTerminalDrawer({
       kind: "sys",
       text:
         lang === "fa"
-          ? "ترمینال متن‌باز MONFARED آماده است — دستور `help` را بزنید."
-          : "MONFARED OSS CLI ready — type `help`."
+          ? "ترمینال متن‌باز MAHDYAR MONFARED آماده است — دستور `help` را بزنید."
+          : "MAHDYAR MONFARED OSS CLI ready — type `help`."
     }
   ]);
   const inputRef = useRef(null);
@@ -128,20 +128,16 @@ export function LogTerminalDrawer({
     }
   };
 
-  // Drawer opens on opposite side of rail
+  // Drawer opens cleanly on the edge of the viewport
   const drawerSideStyle =
-    railPos === "left"
-      ? { left: "auto", right: 0 }
-      : railPos === "right"
-      ? { left: 0, right: "auto" }
-      : { left: 0, right: "auto" };
+    railPos === "right" ? { left: 0, right: "auto" } : { left: "auto", right: 0 };
 
   return (
     <aside
       aria-label={lang === "fa" ? "لاگ‌ها و ترمینال" : "Logs and Terminal"}
-      className="fixed top-[46px] bottom-0 z-30 flex flex-col gap-3 p-4 bg-[#050507] border-2 border-[#FF2E93] shadow-[0_0_50px_rgba(0,0,0,0.88)] sv-scroll overflow-y-auto"
+      className="fixed top-[60px] bottom-0 z-40 flex flex-col gap-3 p-4 bg-[#050507] border-2 border-[#FF2E93] shadow-[0_0_50px_rgba(0,0,0,0.88)] overflow-y-auto"
       style={{
-        width: "min(360px, 90vw)",
+        width: "min(360px, 92vw)",
         ...drawerSideStyle
       }}
     >
