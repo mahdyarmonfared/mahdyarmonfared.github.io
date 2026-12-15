@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 118" width="100%" role="img" aria-label="Personal Portfolio Ownership Notice">
+  <rect x="2" y="7" width="990" height="104" fill="#FF2E93"/>
+  <rect x="8" y="1" width="990" height="104" fill="#111117" stroke="#F2EDE0" stroke-width="2.5"/>
+  <rect x="24" y="16" width="188" height="24" fill="#FF2E93"/>
+  <text x="118" y="32" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="900" fill="#0A0A0D">PERSONAL PORTFOLIO</text>
+  <text x="24" y="64" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#F2EDE0">
+    This repository hosts the personal portfolio website of Mahdyar Monfared and is not distributed as a public template.
+  </text>
+  <text x="24" y="88" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" fill="#CFC9E0">
+    All open-source software, tools, and utilities are published separately under their respective licenses in the repositories above.
+  </text>
+</svg>

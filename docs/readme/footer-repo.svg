@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 96" width="100%" role="img" aria-label="mahdyarmonfared.github.io Footer">
-  <rect x="0" y="4" width="1000" height="88" fill="#050507" stroke="#00E5FF" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 94" width="100%" role="img" aria-label="Visit mahdyarmonfared.github.io">
+  <rect x="0" y="4" width="1000" height="86" fill="#050507" stroke="#00E5FF" stroke-width="2.5"/>
   <line x1="0" y1="6" x2="1000" y2="6" stroke="#FF2E93" stroke-width="2"/>
-  <text x="28" y="44" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="21" font-weight="900" letter-spacing="1.2" fill="#FFE600">MAHDYAR MONFARED // PORTFOLIO REPO</text>
-  <text x="28" y="69" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="700" fill="#CFC9E0">REACT 19 · VITE 6 · TAILWIND V4 · GSAP 3 · LENIS · WEB AUDIO API</text>
-  <rect x="706" y="26" width="266" height="42" fill="#FF2E93"/>
-  <rect x="710" y="22" width="266" height="42" fill="#FFE600" stroke="#0A0A0D" stroke-width="2.5"/>
-  <text x="843" y="48" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="900" fill="#0A0A0D">mahdyarmonfared.github.io →</text>
+  <text x="28" y="43" font-family="'Arial Black', Impact, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="900" letter-spacing="1.2" fill="#FFE600">MAHDYAR MONFARED // OFFICIAL PORTFOLIO</text>
+  <text x="28" y="67" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="700" fill="#CFC9E0">© MAHDYAR MONFARED · OPEN-SOURCE DEV &amp; PRODUCT/WEB BUILDER</text>
+  <rect x="706" y="25" width="266" height="42" fill="#FF2E93"/>
+  <rect x="710" y="21" width="266" height="42" fill="#FFE600" stroke="#0A0A0D" stroke-width="2.5"/>
+  <text x="843" y="47" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="900" fill="#0A0A0D">mahdyarmonfared.github.io →</text>
 </svg>

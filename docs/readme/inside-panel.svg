@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" width="100%" role="img" aria-label="What is on the portfolio website">
+  <defs>
+    <pattern id="dots-in" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#2A2A36"/>
+    </pattern>
+  </defs>
+
+  <g transform="translate(8, 6)">
+    <rect x="-6" y="7" width="474" height="200" fill="#00E5FF"/>
+    <rect x="0" y="0" width="474" height="200" fill="#111117" stroke="#F2EDE0" stroke-width="2.5"/>
+    <rect x="0" y="0" width="474" height="200" fill="url(#dots-in)" opacity="0.16"/>
+    <rect x="18" y="18" width="184" height="26" fill="#00E5FF"/>
+    <text x="110" y="35" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="900" fill="#0A0A0D">PORTFOLIO HIGHLIGHTS</text>
+
+    <text x="20" y="72" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14" font-weight="700" fill="#FFE600">› Open-Source Showcase</text>
+    <text x="195" y="72" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" fill="#CFC9E0">CLI tools, runtime guards &amp; Windows apps</text>
+
+    <text x="20" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14" font-weight="700" fill="#00E5FF">› Fresh UI Direction</text>
+    <text x="195" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" fill="#CFC9E0">Original interactive showcase &amp; motion</text>
+
+    <text x="20" y="140" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14" font-weight="700" fill="#FF2E93">› Bilingual Experience</text>
+    <text x="195" y="140" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" fill="#CFC9E0">Full Persian &amp; English navigation</text>
+
+    <text x="20" y="174" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14" font-weight="700" fill="#B6FF3B">› Interactive CLI Mode</text>
+    <text x="195" y="174" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" fill="#CFC9E0">Quick exploration directly in browser</text>
+  </g>
+
+  <g transform="translate(514, 6)">
+    <rect x="-6" y="7" width="474" height="200" fill="#FFE600"/>
+    <rect x="0" y="0" width="474" height="200" fill="#111117" stroke="#F2EDE0" stroke-width="2.5"/>
+    <rect x="0" y="0" width="474" height="200" fill="url(#dots-in)" opacity="0.16"/>
+    <rect x="18" y="18" width="210" height="26" fill="#FFE600"/>
+    <text x="123" y="35" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="900" fill="#0A0A0D">SCOPE &amp; AVAILABILITY</text>
+
+    <text x="20" y="72" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14" font-weight="700" fill="#FFE600">› Open Source</text>
+    <text x="172" y="72" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" fill="#CFC9E0">Windows apps, websites, CLI &amp; security</text>
+
+    <text x="20" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14" font-weight="700" fill="#00E5FF">› Production Work</text>
+    <text x="172" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" fill="#CFC9E0">Real-world websites &amp; shipped products</text>
+
+    <text x="20" y="140" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14" font-weight="700" fill="#FF2E93">› Zero Telemetry</text>
+    <text x="172" y="140" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" fill="#CFC9E0">Clean, local-first tools built for speed</text>
+
+    <text x="20" y="174" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14" font-weight="700" fill="#B6FF3B">› Direct Contact</text>
+    <text x="172" y="174" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" fill="#CFC9E0">GitHub · LinkedIn · Telegram · Email</text>
+  </g>
+</svg>
