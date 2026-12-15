@@ -1,13 +1,12 @@
 import { t } from "../content.js";
 
-export function RepoCard({ repo, lang, scanning, revealed, selected, onClick, onHover }) {
+export function RepoCard({ repo, lang, scanning, revealed, selected, onClick }) {
   const isRevealed = !scanning || revealed;
 
   return (
     <button
       type="button"
       onClick={() => onClick(repo)}
-      onMouseEnter={() => onHover?.()}
       aria-pressed={selected ? "true" : "false"}
       aria-label={`${repo.name} — ${t(lang, repo.kind)}`}
       className="sv-card ui-noselect cursor-pointer focus-visible:outline-[#00E5FF]"

@@ -14,6 +14,7 @@ import { GraffitiBg } from "./components/GraffitiBg.jsx";
 import { DimensionLoader } from "./components/DimensionLoader.jsx";
 import { FX_DEFS, GlitchOverlay } from "./components/GlitchOverlay.jsx";
 import { GlitchTitle } from "./components/GlitchTitle.jsx";
+import { SpiderScrollTracker } from "./components/SpiderScrollTracker.jsx";
 import { RepoCard } from "./components/RepoCard.jsx";
 import { RepoModal } from "./components/RepoModal.jsx";
 import { LogTerminalDrawer } from "./components/LogTerminalDrawer.jsx";
@@ -134,13 +135,13 @@ function WebsiteShell() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") {
         e.preventDefault();
         setLogsOpen((v) => {
-          sfx.drawerWhoosh(!v);
+          sfx.playFx("drawer");
           return !v;
         });
       } else if (!typing && (e.key === "`" || e.key === "~")) {
         e.preventDefault();
         setLogsOpen((v) => {
-          sfx.drawerWhoosh(!v);
+          sfx.playFx("drawer");
           return !v;
         });
       }
@@ -190,9 +191,8 @@ function WebsiteShell() {
 
     REPOS.forEach((_, i) => {
       const id = setTimeout(() => {
-        sfx.scanStep(i);
         setRevealedCount(i + 1);
-      }, 260 * (i + 1));
+      }, 220 * (i + 1));
       scanTimersRef.current.push(id);
     });
 
@@ -205,7 +205,7 @@ function WebsiteShell() {
           ? `اسکن ${REPOS.length} مخزن کامل شد.`
           : `Scan completed across ${REPOS.length} repos.`
       );
-    }, 260 * (REPOS.length + 1));
+    }, 220 * (REPOS.length + 1));
     scanTimersRef.current.push(endId);
   };
 
@@ -318,7 +318,7 @@ function WebsiteShell() {
                 type="button"
                 onClick={() => {
                   setLogsOpen((v) => {
-                    sfx.drawerWhoosh(!v);
+                    sfx.playFx("drawer");
                     return !v;
                   });
                 }}
@@ -338,7 +338,7 @@ function WebsiteShell() {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => fireFx("jump", lang === "fa" ? "گیت‌هاب!" : "GITHUB!")}
-                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 border-2 border-[#0A0A0D] bg-[#FF2E93] text-[#0A0A0D] font-mono text-xs font-extrabold shadow-[-3px_3px_0_#FFE600] hover:bg-[#FFE600]"
+                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 border-2 border-[#0A0A0D] bg-[#FF2E93] text-[#0A0A0D] hover:text-[#0A0A0D] font-mono text-xs font-extrabold shadow-[-3px_3px_0_#FFE600] hover:bg-[#FFE600]"
               >
                 <IconGithub className="size-4" />
                 <span>GitHub</span>
@@ -474,16 +474,10 @@ function WebsiteShell() {
                   <button
                     type="button"
                     onClick={() => {
-                      sfx.drawerWhoosh(true);
+                      sfx.playFx("drawer");
                       setLogsOpen(true);
                     }}
-                    className="sv-btn"
-                    style={{
-                      background: "#1A1A22",
-                      color: "#F2EDE0",
-                      borderColor: "#F2EDE0",
-                      boxShadow: "-4px 4px 0 #00E5FF"
-                    }}
+                    className="sv-btn sv-btn-dark"
                   >
                     <IconLogs className="size-4 text-[#00E5FF]" />
                     <span>{t(lang, HOME_COPY.quickLogs)}</span>
@@ -606,7 +600,6 @@ function WebsiteShell() {
                       scanning={scanning}
                       revealed={idx < revealedCount}
                       selected={selectedRepo?.id === repo.id}
-                      onHover={() => sfx.hoverCard()}
                       onClick={(r) => {
                         fireFx("open", r.name.toUpperCase());
                         setSelectedRepo(r);
@@ -769,7 +762,7 @@ function WebsiteShell() {
         repo={selectedRepo}
         lang={lang}
         onClose={() => {
-          sfx.closeModal();
+          sfx.playFx("close");
           setSelectedRepo(null);
         }}
         onCopyClone={(r) => handleCopyText(r.clone, `${r.name} clone`)}
@@ -779,7 +772,7 @@ function WebsiteShell() {
       <LogTerminalDrawer
         open={logsOpen}
         onClose={() => {
-          sfx.drawerWhoosh(false);
+          sfx.playFx("close");
           setLogsOpen(false);
         }}
         logs={logs}
@@ -802,6 +795,13 @@ function WebsiteShell() {
         onToggleLang={toggle}
         onTriggerFx={fireFx}
         onLog={addLog}
+      />
+
+      {/* GSAP ScrollTrigger Walking & Web-Shooting Cyber Spider */}
+      <SpiderScrollTracker
+        lang={lang}
+        reducedMotion={reducedMotion}
+        onWebShoot={() => fireFx("jump", lang === "fa" ? "تار!" : "WEB ZIP!")}
       />
 
       {/* Per-Action Full-Window Glitch Overlay */}

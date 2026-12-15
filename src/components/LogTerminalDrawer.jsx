@@ -98,7 +98,7 @@ export function LogTerminalDrawer({
         onNavigate("about");
         pushCli(
           "out",
-          `${t(lang, BRAND.full)} — ${t(lang, BRAND.role)} (${t(lang, BRAND.location)})`
+          `${t(lang, BRAND.full)} — ${t(lang, BRAND.role)}`
         );
         break;
       case "contact":

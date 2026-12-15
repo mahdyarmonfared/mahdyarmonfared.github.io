@@ -153,7 +153,7 @@ export function DimensionLoader({ lang, onFinish }) {
 
       {/* Stacked Animated Glitch Name Lockup (EN & FA) */}
       <div className="relative z-10 flex flex-col items-center px-4">
-        <GlitchTitle isFa={isFa} size="loader" className="items-center" />
+        <GlitchTitle isFa={isFa} size="loader" align="center" />
 
         <p
           dir={isFa ? "rtl" : "ltr"}

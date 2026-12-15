@@ -6,7 +6,6 @@ export const BRAND = {
   mark: "MAHDYAR MONFARED",
   full: { en: "Mahdyar Monfared", fa: "مهدیار منفرد" },
   role: { en: "OPEN-SOURCE DEVELOPER", fa: "توسعه‌دهنده متن‌باز" },
-  location: { en: "Mashhad, Iran", fa: "مشهد، ایران" },
   email: "mahdyar.monfared09@gmail.com",
   githubHandle: "mahdyarmonfared"
 };
@@ -255,16 +254,16 @@ export const ABOUT_COPY = {
       v: { fa: "توسعه‌دهنده متن‌باز", en: "Open-Source Developer" }
     },
     {
-      k: { fa: "موقعیت", en: "BASE" },
-      v: { fa: "مشهد، ایران", en: "Mashhad, Iran" }
-    },
-    {
       k: { fa: "حوزه تمرکز", en: "FOCUS" },
       v: { fa: "ابزارهای CLI، امنیت و سیستم‌های محلی", en: "CLI Tools, Security & Local Systems" }
     },
     {
       k: { fa: "مجوزها", en: "LICENSES" },
       v: { fa: "MIT / Apache-2.0", en: "MIT / Apache-2.0" }
+    },
+    {
+      k: { fa: "گیت‌هاب", en: "GITHUB" },
+      v: { fa: "@mahdyarmonfared", en: "@mahdyarmonfared" }
     }
   ],
   contactTitle: { fa: "ارتباط مستقیم", en: "DIRECT LINKS" }
